@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ServiceSection } from './ServiceSection';
-import './LeftPanel.css';
 
 interface LeftPanelProps {
   isOpen: boolean;
@@ -15,32 +14,41 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({ isOpen, onToggle, onOpen }
 
   if (!isOpen) {
     return (
-      <div className="left-panel collapsed" onClick={onOpen}>
-        <div className="collapsed-indicator">Shapes</div>
+      <div 
+        className="h-full bg-gray-100 border-r border-gray-300 flex flex-col transition-all duration-300 ease-in-out overflow-hidden w-10 cursor-pointer hover:bg-gray-200" 
+        onClick={onOpen}
+      >
+        <div className="w-full h-full flex items-center justify-center [writing-mode:vertical-rl] [text-orientation:mixed] text-xs font-medium text-gray-600 select-none">
+          Shapes
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="left-panel open">
-      <div className="panel-header">
-        <span className="panel-title">Shapes</span>
-        <button className="close-btn" onClick={onToggle} title="Close panel">
+    <div className="h-full bg-gray-100 border-r border-gray-300 flex flex-col transition-all duration-300 ease-in-out overflow-hidden w-[280px]">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-300 bg-white">
+        <span className="text-sm font-semibold text-gray-800">Shapes</span>
+        <button 
+          className="bg-transparent border-0 text-lg cursor-pointer text-gray-600 w-6 h-6 flex items-center justify-center rounded transition-colors hover:bg-gray-100 hover:text-gray-800" 
+          onClick={onToggle} 
+          title="Close panel"
+        >
           ×
         </button>
       </div>
       
-      <div className="search-container">
+      <div className="px-4 py-3 border-b border-gray-300">
         <input
           type="text"
-          className="search-input"
+          className="w-full px-3 py-2 border border-gray-300 rounded text-sm outline-none transition-colors focus:border-blue-500"
           placeholder="Search shapes..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
       </div>
 
-      <div className="sections-container">
+      <div className="flex-1 overflow-y-auto py-2">
         {sections.map(section => (
           <ServiceSection key={section} title={section} />
         ))}

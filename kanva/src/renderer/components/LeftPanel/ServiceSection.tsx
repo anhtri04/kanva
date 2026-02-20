@@ -8,17 +8,17 @@ export const ServiceSection: React.FC<ServiceSectionProps> = ({ title }) => {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className="service-section">
+    <div className="border-b border-gray-200">
       <div 
-        className="section-header" 
+        className="flex items-center justify-between px-4 py-3 cursor-pointer select-none transition-colors hover:bg-gray-100" 
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className="section-title">{title}</span>
-        <span className={`section-arrow ${!isOpen ? 'collapsed' : ''}`}>▼</span>
+        <span className="text-sm font-medium text-gray-700">{title}</span>
+        <span className={`text-xs text-gray-600 transition-transform duration-200 ${!isOpen ? '-rotate-90' : ''}`}>▼</span>
       </div>
       {isOpen && (
-        <div className="section-content">
-          <div className="section-placeholder">Services coming soon...</div>
+        <div className="px-4 py-2 min-h-[60px]">
+          <div className="text-gray-500 text-xs text-center py-5">Services coming soon...</div>
         </div>
       )}
     </div>
