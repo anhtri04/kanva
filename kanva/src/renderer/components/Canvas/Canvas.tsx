@@ -3,6 +3,7 @@ import { ServiceDefinition } from '../../data/services';
 import { CanvasItem } from '../../types/canvas';
 import { CanvasState } from '../../hooks/useCanvasState';
 import { CanvasService } from './CanvasService';
+import { IsometricGrid } from './IsometricGrid';
 
 interface CanvasProps {
   canvasState: CanvasState;
@@ -145,15 +146,15 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
   return (
     <div
       className="flex-1 bg-gray-50 relative overflow-auto"
-      style={{
-        backgroundImage: 'radial-gradient(circle, #ddd 1px, transparent 1px)',
-        backgroundSize: '20px 20px',
-      }}
+
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onClick={() => selectItem(null)}
     >
       <div className="min-w-[800px] min-h-[600px] w-full h-full relative">
+        {/* Isometric Grid Background */}
+        <IsometricGrid gridSize={60} lineColor="#d0d0d0" lineWidth={1} />
+        
         {/* Render top-level items */}
         {topLevelItems.map((item: CanvasItem) => (
           <CanvasService
