@@ -4,9 +4,11 @@ import { RightPanel } from '../RightPanel';
 import { BottomPanel } from '../BottomPanel';
 import { Canvas } from '../Canvas';
 import { usePanelState } from '../../hooks/usePanelState';
+import { useCanvasState } from '../../hooks/useCanvasState';
 
 export const Layout: React.FC = () => {
   const { leftOpen, rightOpen, toggleLeft, toggleRight, openLeft, openRight } = usePanelState();
+  const canvasState = useCanvasState();
 
   return (
     <div className="w-screen h-screen flex flex-col overflow-hidden">
@@ -18,7 +20,7 @@ export const Layout: React.FC = () => {
         />
         
         <div className="flex-1 flex flex-col overflow-hidden">
-          <Canvas />
+          <Canvas canvasState={canvasState} />
           <BottomPanel />
         </div>
         
@@ -26,6 +28,8 @@ export const Layout: React.FC = () => {
           isOpen={rightOpen}
           onToggle={toggleRight}
           onOpen={openRight}
+          selectedItem={canvasState.selectedId ? canvasState.getItemById(canvasState.selectedId) || null : null}
+          onUpdateConfig={canvasState.updateItemConfig}
         />
       </div>
     </div>

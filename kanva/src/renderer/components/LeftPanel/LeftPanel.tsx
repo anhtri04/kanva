@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ServiceSection } from './ServiceSection';
+import { CATEGORIES } from '../../data/services';
 
 interface LeftPanelProps {
   isOpen: boolean;
@@ -9,8 +10,6 @@ interface LeftPanelProps {
 
 export const LeftPanel: React.FC<LeftPanelProps> = ({ isOpen, onToggle, onOpen }) => {
   const [searchQuery, setSearchQuery] = useState('');
-
-  const sections = ['Networking', 'Database', 'Computing'];
 
   if (!isOpen) {
     return (
@@ -42,15 +41,15 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({ isOpen, onToggle, onOpen }
         <input
           type="text"
           className="w-full px-3 py-2 border border-gray-300 rounded text-sm outline-none transition-colors focus:border-blue-500"
-          placeholder="Search shapes..."
+          placeholder="Search services..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
       </div>
 
       <div className="flex-1 overflow-y-auto py-2">
-        {sections.map(section => (
-          <ServiceSection key={section} title={section} />
+        {CATEGORIES.map(category => (
+          <ServiceSection key={category} category={category} searchQuery={searchQuery} />
         ))}
       </div>
     </div>

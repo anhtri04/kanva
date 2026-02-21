@@ -1,12 +1,22 @@
 import React from 'react';
+import { CanvasItem } from '../../types/canvas';
+import { getServiceById } from '../../data/services';
 
 interface RightPanelProps {
   isOpen: boolean;
   onToggle: () => void;
   onOpen: () => void;
+  selectedItem: CanvasItem | null;
+  onUpdateConfig: (id: string, config: Record<string, any>) => void;
 }
 
-export const RightPanel: React.FC<RightPanelProps> = ({ isOpen, onToggle, onOpen }) => {
+export const RightPanel: React.FC<RightPanelProps> = ({ 
+  isOpen, 
+  onToggle, 
+  onOpen,
+  selectedItem,
+  onUpdateConfig,
+}) => {
   if (!isOpen) {
     return (
       <div 
@@ -19,6 +29,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({ isOpen, onToggle, onOpen
       </div>
     );
   }
+
+  const service = selectedItem ? getServiceById(selectedItem.serviceId) : null;
 
   return (
     <div className="h-full bg-gray-100 border-l border-gray-300 flex flex-col transition-all duration-300 ease-in-out overflow-hidden w-[300px]">
@@ -34,9 +46,107 @@ export const RightPanel: React.FC<RightPanelProps> = ({ isOpen, onToggle, onOpen
       </div>
       
       <div className="flex-1 p-4 overflow-y-auto">
-        <div className="text-gray-500 text-sm text-center mt-10">
-          Select a service to configure
-        </div>
+        {!selectedItem ? (
+          <div className="text-gray-500 text-sm text-center mt-10">
+            Select a service to configure
+          </div>
+        ) : !service ? (
+          <div className="text-red-500 text-sm text-center mt-10">
+            Unknown service type
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="flex items-center gap-3 pb-4 border-b border-gray-200">
+              <div className="w-10 h-10">
+                <img
+                  src={service.iconPath}
+                  alt={service.name}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <div className="font-medium text-gray-800">{service.name}</div>
+                <div className="text-xs text-gray-500">{service.category}</div>
+              </div>
+            </div>
+
+            {/* Config fields */}
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-1">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded text-sm outline-none focus:border-blue-500"
+                  value={selectedItem.config.name || ''}
+                  onChange={(e) => onUpdateConfig(selectedItem.id, { name: e.target.value })}
+                />
+              </div>
+
+              {/* Position info (read-only) */}
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">
+                    X Position
+                  </label>
+                  <input
+                    type="number"
+                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm bg-gray-50"
+                    value={Math.round(selectedItem.position.x)}
+                    readOnly
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">
+                    Y Position
+                  </label>
+                  <input
+                    type="number"
+                    className="w-full px-3 py-2 border color-gray-300 rounded text-sm bg-gray-50"
+                    value={Math.round(selectedItem.position.y)}
+                    readOnly
+                  />
+                </div>
+              </div>
+
+              {/* Size info for containers */}
+              {selectedItem.size && (
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
+                      Width
+                    </label>
+                    <input
+                      type="number"
+                      className="w-full px-3 py-2 border border-gray-300 rounded text-sm bg-gray-50"
+                      value={Math.round(selectedItem.size.width)}
+                      readOnly
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
+                      Height
+                    </label>
+                    <input
+                      type="number"
+                      className="w-full px-3 py-2 border border-gray-300 rounded text-sm bg-gray-50"
+                      value={Math.round(selectedItem.size.height)}
+                      readOnly
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Additional config fields placeholder */}
+              <div className="pt-4 border-t border-gray-200">
+                <div className="text-xs text-gray-500">
+                  Additional configuration options will be available in future updates.
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
