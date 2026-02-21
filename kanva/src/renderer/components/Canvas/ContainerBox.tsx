@@ -26,22 +26,32 @@ export const ContainerBox: React.FC<ContainerBoxProps> = ({
 }) => {
   const [isResizing, setIsResizing] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const initialSizeRef = useRef({ width: item.size?.width || 200, height: item.size?.height || 150 });
-  const currentSizeRef = useRef({ width: item.size?.width || 200, height: item.size?.height || 150 });
+  const resizeDataRef = useRef<{
+    initialWidth: number;
+    initialHeight: number;
+    currentWidth: number;
+    currentHeight: number;
+  } | null>(null);
 
   // Handle resize
   useEffect(() => {
-    if (!isResizing) return;
+    if (!isResizing) {
+      resizeDataRef.current = null;
+      return;
+    }
     
-    // Capture initial size when resize starts
-    initialSizeRef.current = { 
-      width: item.size?.width || 200, 
-      height: item.size?.height || 150 
-    };
-    currentSizeRef.current = { ...initialSizeRef.current };
+    // Capture initial size only once when resize starts
+    if (!resizeDataRef.current) {
+      resizeDataRef.current = {
+        initialWidth: item.size?.width || 200,
+        initialHeight: item.size?.height || 150,
+        currentWidth: item.size?.width || 200,
+        currentHeight: item.size?.height || 150,
+      };
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
+      if (!containerRef.current || !resizeDataRef.current) return;
       
       const rect = containerRef.current.getBoundingClientRect();
       const newWidth = Math.max(
@@ -53,30 +63,32 @@ export const ContainerBox: React.FC<ContainerBoxProps> = ({
         e.clientY - rect.top
       );
       
-      // Track current size in ref
-      currentSizeRef.current = { width: newWidth, height: newHeight };
+      // Update current size in ref
+      resizeDataRef.current.currentWidth = newWidth;
+      resizeDataRef.current.currentHeight = newHeight;
       
       onResize(newWidth, newHeight);
     };
 
     const handleMouseUp = () => {
-      const finalSize = currentSizeRef.current;
-      const hasResized = 
-        finalSize.width !== initialSizeRef.current.width ||
-        finalSize.height !== initialSizeRef.current.height;
+      if (!resizeDataRef.current) return;
+      
+      const { initialWidth, initialHeight, currentWidth, currentHeight } = resizeDataRef.current;
+      const hasResized = currentWidth !== initialWidth || currentHeight !== initialHeight;
       
       if (hasResized) {
         pushAction(
           {
             type: 'RESIZE_SERVICE',
             itemId: item.id,
-            from: initialSizeRef.current,
-            to: finalSize,
+            from: { width: initialWidth, height: initialHeight },
+            to: { width: currentWidth, height: currentHeight },
           },
           `Resize ${item.config.name || 'container'}`
         );
       }
       
+      resizeDataRef.current = null;
       setIsResizing(false);
     };
 
@@ -87,7 +99,7 @@ export const ContainerBox: React.FC<ContainerBoxProps> = ({
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [isResizing, service.minWidth, service.minHeight, onResize, pushAction, item.id, item.config.name, item.size]);
+  }, [isResizing]);
 
   // Determine background color based on variant (for subnets)
   const getBgColor = () => {

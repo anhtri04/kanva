@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { ServiceDefinition } from '../../data/services';
 import { CanvasItem } from '../../types/canvas';
 import { CanvasState } from '../../hooks/useCanvasState';
@@ -101,27 +101,21 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       const initialX = item.position.x;
       const initialY = item.position.y;
       
-      // Use ref to track current position (avoids stale closure)
-      const currentPositionRef = useRef({ x: initialX, y: initialY });
+      // Track current position with a mutable variable (avoids stale closure)
+      let currentX = initialX;
+      let currentY = initialY;
 
       const handleMouseMove = (moveEvent: MouseEvent) => {
         const deltaX = moveEvent.clientX - startX;
         const deltaY = moveEvent.clientY - startY;
-        const newX = initialX + deltaX;
-        const newY = initialY + deltaY;
+        currentX = initialX + deltaX;
+        currentY = initialY + deltaY;
 
-        // Update ref with latest position
-        currentPositionRef.current = { x: newX, y: newY };
-        
-        updateItemPosition(itemId, { x: newX, y: newY });
+        updateItemPosition(itemId, { x: currentX, y: currentY });
       };
 
       const handleMouseUp = () => {
-        // Read final position from ref (not stale closure)
-        const finalPosition = currentPositionRef.current;
-        const hasMoved =
-          finalPosition.x !== initialX ||
-          finalPosition.y !== initialY;
+        const hasMoved = currentX !== initialX || currentY !== initialY;
 
         if (hasMoved) {
           pushAction(
@@ -129,7 +123,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
               type: 'MOVE_SERVICE',
               itemId,
               from: { x: initialX, y: initialY },
-              to: finalPosition,
+              to: { x: currentX, y: currentY },
             },
             `Move ${item.config.name || 'item'}`
           );
