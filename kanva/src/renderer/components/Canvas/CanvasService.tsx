@@ -3,6 +3,7 @@ import { CanvasItem } from '../../types/canvas';
 import { getServiceById } from '../../data/services';
 import { ServiceIcon } from './ServiceIcon';
 import { ContainerBox } from './ContainerBox';
+import { Action } from '../../actions/types';
 
 interface CanvasServiceProps {
   item: CanvasItem;
@@ -10,6 +11,7 @@ interface CanvasServiceProps {
   onSelect: () => void;
   onDragStart: (e: React.MouseEvent) => void;
   onResize: (width: number, height: number) => void;
+  pushAction: (action: Action, description: string) => void;
   children?: React.ReactNode;
 }
 
@@ -19,6 +21,7 @@ export const CanvasService: React.FC<CanvasServiceProps> = ({
   onSelect,
   onDragStart,
   onResize,
+  pushAction,
   children,
 }) => {
   const service = getServiceById(item.serviceId);
@@ -36,6 +39,7 @@ export const CanvasService: React.FC<CanvasServiceProps> = ({
         onSelect={onSelect}
         onDragStart={onDragStart}
         onResize={onResize}
+        pushAction={pushAction}
       >
         {children}
       </ContainerBox>

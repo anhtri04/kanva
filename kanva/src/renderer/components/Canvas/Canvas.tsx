@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { ServiceDefinition } from '../../data/services';
 import { CanvasItem } from '../../types/canvas';
 import { CanvasState } from '../../hooks/useCanvasState';
@@ -100,36 +100,39 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       const startY = e.clientY;
       const initialX = item.position.x;
       const initialY = item.position.y;
+      
+      // Use ref to track current position (avoids stale closure)
+      const currentPositionRef = useRef({ x: initialX, y: initialY });
 
       const handleMouseMove = (moveEvent: MouseEvent) => {
         const deltaX = moveEvent.clientX - startX;
         const deltaY = moveEvent.clientY - startY;
+        const newX = initialX + deltaX;
+        const newY = initialY + deltaY;
 
-        updateItemPosition(itemId, {
-          x: initialX + deltaX,
-          y: initialY + deltaY,
-        });
+        // Update ref with latest position
+        currentPositionRef.current = { x: newX, y: newY };
+        
+        updateItemPosition(itemId, { x: newX, y: newY });
       };
 
       const handleMouseUp = () => {
-        // Get final position and push to history if moved
-        const finalItem = items.find((i: CanvasItem) => i.id === itemId);
-        if (finalItem) {
-          const hasMoved =
-            finalItem.position.x !== initialX ||
-            finalItem.position.y !== initialY;
+        // Read final position from ref (not stale closure)
+        const finalPosition = currentPositionRef.current;
+        const hasMoved =
+          finalPosition.x !== initialX ||
+          finalPosition.y !== initialY;
 
-          if (hasMoved) {
-            pushAction(
-              {
-                type: 'MOVE_SERVICE',
-                itemId,
-                from: { x: initialX, y: initialY },
-                to: { ...finalItem.position },
-              },
-              `Move ${finalItem.config.name || 'item'}`
-            );
-          }
+        if (hasMoved) {
+          pushAction(
+            {
+              type: 'MOVE_SERVICE',
+              itemId,
+              from: { x: initialX, y: initialY },
+              to: finalPosition,
+            },
+            `Move ${item.config.name || 'item'}`
+          );
         }
 
         document.removeEventListener('mousemove', handleMouseMove);
@@ -166,6 +169,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
             onSelect={() => selectItem(item.id)}
             onDragStart={(e) => handleItemDragStart(item.id, e)}
             onResize={(width, height) => updateItemSize(item.id, { width, height })}
+            pushAction={pushAction}
           >
             {/* Render child items inside containers */}
             {(() => {
@@ -178,6 +182,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
                   onSelect={() => selectItem(childItem.id)}
                   onDragStart={(e) => handleItemDragStart(childItem.id, e)}
                   onResize={(width, height) => updateItemSize(childItem.id, { width, height })}
+                  pushAction={pushAction}
                 />
               ));
             })()}
