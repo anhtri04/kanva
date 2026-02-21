@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { ServiceDefinition } from '../../data/services';
 import { CanvasItem } from '../../types/canvas';
 import { CanvasState } from '../../hooks/useCanvasState';
@@ -13,11 +13,31 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
     items,
     selectedId,
     addItem,
+    removeItem,
     updateItemPosition,
     updateItemSize,
     selectItem,
     getChildItems,
   } = canvasState;
+
+  // Handle delete key press
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't delete if user is typing in an input
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
+        return;
+      }
+
+      if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+        e.preventDefault();
+        removeItem(selectedId);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedId, removeItem]);
 
   // Handle drop from left panel
   const handleDrop = useCallback(

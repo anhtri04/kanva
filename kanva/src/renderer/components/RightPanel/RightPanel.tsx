@@ -8,6 +8,7 @@ interface RightPanelProps {
   onOpen: () => void;
   selectedItem: CanvasItem | null;
   onUpdateConfig: (id: string, config: Record<string, any>) => void;
+  onDeleteItem: (id: string) => void;
 }
 
 export const RightPanel: React.FC<RightPanelProps> = ({ 
@@ -16,6 +17,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
   onOpen,
   selectedItem,
   onUpdateConfig,
+  onDeleteItem,
 }) => {
   if (!isOpen) {
     return (
@@ -140,9 +142,15 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
               {/* Additional config fields placeholder */}
               <div className="pt-4 border-t border-gray-200">
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-gray-500 mb-4">
                   Additional configuration options will be available in future updates.
                 </div>
+                <button
+                  onClick={() => selectedItem && onDeleteItem(selectedItem.id)}
+                  className="w-full px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded text-sm font-medium hover:bg-red-100 transition-colors"
+                >
+                  Delete
+                </button>
               </div>
             </div>
           </div>

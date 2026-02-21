@@ -30,6 +30,7 @@ export const Layout: React.FC = () => {
           onOpen={openRight}
           selectedItem={canvasState.selectedId ? canvasState.getItemById(canvasState.selectedId) || null : null}
           onUpdateConfig={canvasState.updateItemConfig}
+          onDeleteItem={canvasState.removeItem}
         />
       </div>
     </div>
