@@ -1,8 +1,8 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { CanvasItem, Position, Size } from '../types/canvas';
 import { ServiceDefinition } from '../data/services';
 import { useHistory } from './useHistory';
-import { Action, AddServiceAction, DeleteServiceAction, MoveServiceAction, ResizeServiceAction, UpdateConfigAction, ActionWithMeta } from '../actions/types';
+import { ActionWithMeta } from '../actions/types';
 import { applyAction } from '../actions/apply';
 
 export interface CanvasState {
@@ -37,10 +37,6 @@ export const useCanvasState = (): CanvasState => {
   const [items, setItems] = useState<CanvasItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const history = useHistory();
-  
-  // Refs for tracking drag/resize start positions
-  const dragStartRef = useRef<{ id: string; position: Position } | null>(null);
-  const resizeStartRef = useRef<{ id: string; size: Size } | null>(null);
 
   // Direct manipulation methods (used by undo/redo)
   const addItemDirect = useCallback((item: CanvasItem) => {
@@ -127,83 +123,17 @@ export const useCanvasState = (): CanvasState => {
     }
   }, [items, selectedId, history]);
 
-  // Track drag start
-  const startDrag = useCallback((id: string) => {
-    const item = items.find(i => i.id === id);
-    if (item) {
-      dragStartRef.current = { id, position: { ...item.position } };
-    }
-  }, [items]);
-
-  // Track resize start
-  const startResize = useCallback((id: string) => {
-    const item = items.find(i => i.id === id);
-    if (item && item.size) {
-      resizeStartRef.current = { id, size: { ...item.size } };
-    }
-  }, [items]);
-
   const updateItemPosition = useCallback((id: string, position: Position) => {
     setItems(prev =>
       prev.map(item => (item.id === id ? { ...item, position } : item))
     );
   }, []);
 
-  const endDrag = useCallback((id: string) => {
-    if (!dragStartRef.current || dragStartRef.current.id !== id) return;
-
-    const item = items.find(i => i.id === id);
-    if (item) {
-      const hasMoved =
-        item.position.x !== dragStartRef.current.position.x ||
-        item.position.y !== dragStartRef.current.position.y;
-
-      if (hasMoved) {
-        history.pushAction(
-          {
-            type: 'MOVE_SERVICE',
-            itemId: id,
-            from: dragStartRef.current.position,
-            to: { ...item.position },
-          },
-          `Move ${item.config.name || 'item'}`
-        );
-      }
-    }
-
-    dragStartRef.current = null;
-  }, [items, history]);
-
   const updateItemSize = useCallback((id: string, size: Size) => {
     setItems(prev =>
       prev.map(item => (item.id === id ? { ...item, size } : item))
     );
   }, []);
-
-  const endResize = useCallback((id: string) => {
-    if (!resizeStartRef.current || resizeStartRef.current.id !== id) return;
-
-    const item = items.find(i => i.id === id);
-    if (item && item.size) {
-      const hasResized =
-        item.size.width !== resizeStartRef.current.size.width ||
-        item.size.height !== resizeStartRef.current.size.height;
-
-      if (hasResized) {
-        history.pushAction(
-          {
-            type: 'RESIZE_SERVICE',
-            itemId: id,
-            from: resizeStartRef.current.size,
-            to: { ...item.size },
-          },
-          `Resize ${item.config.name || 'item'}`
-        );
-      }
-    }
-
-    resizeStartRef.current = null;
-  }, [items, history]);
 
   const updateItemConfig = useCallback((id: string, config: Record<string, any>) => {
     const item = items.find(i => i.id === id);
