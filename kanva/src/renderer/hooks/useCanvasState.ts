@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { CanvasItem, Position, Size } from '../types/canvas';
 import { ServiceDefinition } from '../data/services';
 import { useHistory } from './useHistory';
-import { ActionWithMeta } from '../actions/types';
+import { Action, ActionWithMeta } from '../actions/types';
 import { applyAction } from '../actions/apply';
 
 export interface CanvasState {
@@ -24,6 +24,7 @@ export interface CanvasState {
   redo: () => void;
   peekUndo: () => ActionWithMeta | null;
   peekRedo: () => ActionWithMeta | null;
+  pushAction: (action: Action, description: string) => void;
   
   // Direct methods (for undo/redo)
   addItemDirect: (item: CanvasItem) => void;
@@ -221,6 +222,7 @@ export const useCanvasState = (): CanvasState => {
     redo,
     peekUndo: history.peekUndo,
     peekRedo: history.peekRedo,
+    pushAction: history.pushAction,
     addItemDirect,
     removeItemDirect,
     updateItemPositionDirect,

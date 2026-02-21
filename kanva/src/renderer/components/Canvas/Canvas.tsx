@@ -20,6 +20,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
     getChildItems,
     undo,
     redo,
+    pushAction,
   } = canvasState;
 
   // Handle keyboard shortcuts
@@ -111,6 +112,26 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       };
 
       const handleMouseUp = () => {
+        // Get final position and push to history if moved
+        const finalItem = items.find((i: CanvasItem) => i.id === itemId);
+        if (finalItem) {
+          const hasMoved =
+            finalItem.position.x !== initialX ||
+            finalItem.position.y !== initialY;
+
+          if (hasMoved) {
+            pushAction(
+              {
+                type: 'MOVE_SERVICE',
+                itemId,
+                from: { x: initialX, y: initialY },
+                to: { ...finalItem.position },
+              },
+              `Move ${finalItem.config.name || 'item'}`
+            );
+          }
+        }
+
         document.removeEventListener('mousemove', handleMouseMove);
         document.removeEventListener('mouseup', handleMouseUp);
       };
@@ -118,7 +139,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       document.addEventListener('mousemove', handleMouseMove);
       document.addEventListener('mouseup', handleMouseUp);
     },
-    [items, updateItemPosition]
+    [items, updateItemPosition, pushAction]
   );
 
   // Get items that have no parent (top level)
