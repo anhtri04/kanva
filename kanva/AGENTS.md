@@ -4,7 +4,7 @@ Guidelines for AI agents working in the Kanva codebase.
 
 ## Project Overview
 
-Kanva is an Electron-based AWS infrastructure diagramming tool with React and TypeScript.
+Kanva is an Electron-based AWS infrastructure diagramming tool with React 19 and TypeScript 5.9.
 
 ## Build Commands
 
@@ -13,9 +13,9 @@ Kanva is an Electron-based AWS infrastructure diagramming tool with React and Ty
 npm run dev              # Start Vite dev server (port 3000)
 
 # Building
-npm run build            # Build both main and renderer
-npm run build:main       # Build Electron main process only
-npm run build:renderer   # Build renderer process only
+npm run build            # Build both main and renderer processes
+npm run build:main       # Build Electron main process only (tsc -p tsconfig.main.json)
+npm run build:renderer   # Build renderer process only (vite build)
 
 # Running
 npm run electron         # Run Electron app (requires build first)
@@ -24,34 +24,39 @@ npm run start            # Build and run Electron app
 
 ## Testing
 
-**No test framework is currently configured.** The project needs testing setup.
-When implementing tests:
-- Consider Vitest or Jest for unit tests
-- Consider Playwright for E2E tests (Electron)
+**No test framework configured.** Add tests with:
+```bash
+# Install Vitest (recommended)
+npm install -D vitest @vitest/ui @testing-library/react @testing-library/jest-dom jsdom
+
+# Run tests
+npx vitest run              # Run all tests once
+npx vitest run <pattern>    # Run single test file (e.g., "npx vitest run App")
+npx vitest --ui             # Open Vitest UI
+npx vitest watch            # Watch mode
+```
 
 ## Code Style Guidelines
 
 ### TypeScript
 
-- **Strict mode**: Always enabled - no implicit any, strict null checks, etc.
+- **Strict mode**: Always enabled - no implicit any, strict null checks
 - **Target**: ES2020
 - **Module**: ESNext with bundler resolution
-- **Declarations**: Generate .d.ts and source maps
+- **JSX**: react-jsx transform (no React import needed)
 
 ### Imports
 
 Order imports as follows:
 1. React imports
 2. Third-party libraries
-3. Absolute project imports (from base directory)
+3. Absolute project imports
 4. Relative imports (siblings first, then parent)
 
 ```typescript
 import React, { useState } from 'react';
 import { BrowserWindow } from 'electron';
-
 import { Layout } from './components/Layout';
-import { ServiceSection } from './ServiceSection';
 ```
 
 Use ES modules (`"type": "module"` in package.json).
@@ -69,7 +74,7 @@ Use ES modules (`"type": "module"` in package.json).
 - **Quotes**: Single quotes for strings and JSX attributes
 - **Indentation**: 2 spaces (no tabs)
 - **Semicolons**: Required
-- **Line length**: Keep under 100 characters when possible
+- **Line length**: Keep under 100 characters
 - **Trailing commas**: Avoid in multi-line objects/arrays
 
 ### React Components
@@ -124,6 +129,11 @@ kanva/
 │   │   └── preload.ts
 │   ├── renderer/       # React frontend
 │   │   ├── components/
+│   │   │   ├── Layout/
+│   │   │   ├── LeftPanel/
+│   │   │   ├── RightPanel/
+│   │   │   ├── BottomPanel/
+│   │   │   └── Canvas/
 │   │   ├── hooks/
 │   │   ├── data/
 │   │   ├── types/
