@@ -12,7 +12,20 @@ interface ContainerBoxProps {
   onResize: (width: number, height: number) => void;
   pushAction: (action: Action, description: string) => void;
   children?: React.ReactNode;
+  zoom: number;
 }
+
+const AWS_COLORS = {
+  vpc: '#8C4FFF',
+  availabilityZone: '#FF9900',
+  privateSubnet: '#00A4A6',
+  publicSubnet: '#7AA116',
+  securityGroup: '#9AA0A6',
+};
+
+// Grid constants: pattern is 120×60
+const GRID_WIDTH = 120;
+const GRID_HEIGHT = 60;
 
 export const ContainerBox: React.FC<ContainerBoxProps> = ({
   item,
@@ -23,51 +36,57 @@ export const ContainerBox: React.FC<ContainerBoxProps> = ({
   onResize,
   pushAction,
   children,
+  zoom,
 }) => {
   const [isResizing, setIsResizing] = useState(false);
+  const [resizeEdge, setResizeEdge] = useState<'ne' | 'se' | 'sw' | 'nw' | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const resizeDataRef = useRef<{
     initialWidth: number;
     initialHeight: number;
     currentWidth: number;
     currentHeight: number;
+    startX: number;
+    startY: number;
   } | null>(null);
 
-  // Handle resize
   useEffect(() => {
-    if (!isResizing) {
+    if (!isResizing || !resizeEdge) {
       resizeDataRef.current = null;
       return;
     }
     
-    // Capture initial size only once when resize starts
-    if (!resizeDataRef.current) {
-      resizeDataRef.current = {
-        initialWidth: item.size?.width || 200,
-        initialHeight: item.size?.height || 150,
-        currentWidth: item.size?.width || 200,
-        currentHeight: item.size?.height || 150,
-      };
-    }
-
     const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current || !resizeDataRef.current) return;
+      if (!resizeDataRef.current) return;
       
-      const rect = containerRef.current.getBoundingClientRect();
-      const newWidth = Math.max(
-        service.minWidth || 100,
-        e.clientX - rect.left
-      );
-      const newHeight = Math.max(
-        service.minHeight || 100,
-        e.clientY - rect.top
-      );
+      const deltaX = e.clientX - resizeDataRef.current.startX;
+      const deltaY = e.clientY - resizeDataRef.current.startY;
       
-      // Update current size in ref
+      let newWidth = resizeDataRef.current.currentWidth;
+      let newHeight = resizeDataRef.current.currentHeight;
+      
+      switch (resizeEdge) {
+        case 'ne':
+          newHeight = Math.max(service.minHeight || 60, resizeDataRef.current.initialHeight - deltaY);
+          break;
+        case 'se':
+          newWidth = Math.max(service.minWidth || 120, resizeDataRef.current.initialWidth + deltaX);
+          break;
+        case 'sw':
+          newHeight = Math.max(service.minHeight || 60, resizeDataRef.current.initialHeight + deltaY);
+          break;
+        case 'nw':
+          newWidth = Math.max(service.minWidth || 120, resizeDataRef.current.initialWidth - deltaX);
+          break;
+      }
+      
       resizeDataRef.current.currentWidth = newWidth;
       resizeDataRef.current.currentHeight = newHeight;
       
-      onResize(newWidth, newHeight);
+      if (containerRef.current) {
+        containerRef.current.style.width = `${newWidth}px`;
+        containerRef.current.style.height = `${newHeight}px`;
+      }
     };
 
     const handleMouseUp = () => {
@@ -77,6 +96,7 @@ export const ContainerBox: React.FC<ContainerBoxProps> = ({
       const hasResized = currentWidth !== initialWidth || currentHeight !== initialHeight;
       
       if (hasResized) {
+        onResize(currentWidth, currentHeight);
         pushAction(
           {
             type: 'RESIZE_SERVICE',
@@ -90,6 +110,7 @@ export const ContainerBox: React.FC<ContainerBoxProps> = ({
       
       resizeDataRef.current = null;
       setIsResizing(false);
+      setResizeEdge(null);
     };
 
     document.addEventListener('mousemove', handleMouseMove);
@@ -99,75 +120,133 @@ export const ContainerBox: React.FC<ContainerBoxProps> = ({
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [isResizing]);
+  }, [isResizing, resizeEdge]);
 
-  // Determine background color based on variant (for subnets)
-  const getBgColor = () => {
-    if (service.variant === 'private') return 'bg-green-50';
-    if (service.variant === 'public') return 'bg-blue-50';
-    return 'bg-gray-50';
+  const handleResizeStart = (edge: 'ne' | 'se' | 'sw' | 'nw') => (e: React.MouseEvent) => {
+    e.stopPropagation();
+    resizeDataRef.current = {
+      initialWidth: item.size?.width || 240,
+      initialHeight: item.size?.height || 120,
+      currentWidth: item.size?.width || 240,
+      currentHeight: item.size?.height || 120,
+      startX: e.clientX,
+      startY: e.clientY,
+    };
+    setResizeEdge(edge);
+    setIsResizing(true);
   };
 
-  const getBorderColor = () => {
-    if (service.variant === 'private') return 'border-green-300';
-    if (service.variant === 'public') return 'border-blue-300';
-    return 'border-gray-300';
+  const getContainerColor = () => {
+    switch (service.id) {
+      case 'vpc': return AWS_COLORS.vpc;
+      case 'availability-zone': return AWS_COLORS.availabilityZone;
+      case 'subnet-private': return AWS_COLORS.privateSubnet;
+      case 'subnet-public': return AWS_COLORS.publicSubnet;
+      case 'security-group': return AWS_COLORS.securityGroup;
+      default: return '#9CA3AF';
+    }
   };
+
+  const color = getContainerColor();
+  
+  // Force same grid units in both directions to maintain 2:1 aspect ratio
+  // This ensures diamond edges have slope ±0.5 matching the isometric grid
+  const gridUnits = Math.max(2, Math.round(
+    Math.max(
+      (item.size?.width || 240) / GRID_WIDTH,
+      (item.size?.height || 120) / GRID_HEIGHT
+    )
+  ));
+
+  const width = gridUnits * GRID_WIDTH * zoom;
+  const height = gridUnits * GRID_HEIGHT * zoom;
 
   return (
     <div
       ref={containerRef}
-      className={`absolute ${getBgColor()} ${getBorderColor()} border-2 rounded-lg ${
-        isSelected ? 'ring-2 ring-blue-500' : ''
-      }`}
+      className={`absolute ${isSelected ? 'ring-2 ring-blue-500' : ''}`}
       style={{
-        left: item.position.x,
-        top: item.position.y,
-        width: item.size?.width || 200,
-        height: item.size?.height || 150,
+        left: item.position.x * zoom,
+        top: item.position.y * zoom,
+        width: width,
+        height: height,
       }}
       onMouseDown={(e) => {
-        // Only drag if clicking on the header area, not children
-        if (e.target === containerRef.current || (e.target as HTMLElement).classList.contains('container-header')) {
-          e.stopPropagation();
-          onSelect();
-          onDragStart(e);
-        }
+        e.stopPropagation();
+        onSelect();
+        onDragStart(e);
       }}
     >
-      {/* Header */}
-      <div className="container-header flex items-center justify-between px-3 py-2 border-b border-inherit cursor-move">
-        <div className="flex items-center gap-2">
-          <div className="w-5 h-5">
-            <img
-              src={service.iconPath}
-              alt={service.name}
-              className="w-full h-full object-contain"
-              draggable={false}
-            />
-          </div>
-          <span className="text-sm font-medium text-gray-700">
-            {item.config.name || service.name}
-          </span>
-        </div>
+      {/* SVG Diamond Container */}
+      <svg
+        className="absolute inset-0 w-full h-full"
+        viewBox={`0 0 ${width} ${height}`}
+        style={{ overflow: 'visible' }}
+      >
+        <path
+          d={`M ${width/2},0 L ${width},${height/2} L ${width/2},${height} L 0,${height/2} Z`}
+          fill="transparent"
+          stroke={color}
+          strokeWidth="3"
+          strokeDasharray={service.id === 'availability-zone' ? '8,4' : 'none'}
+        />
+
+        {/* Edge resize handles */}
+        <line
+          x1={width/2} y1={0} x2={width} y2={height/2}
+          stroke="transparent"
+          strokeWidth="12"
+          style={{ cursor: 'ne-resize' }}
+          onMouseDown={handleResizeStart('ne')}
+        />
+        <line
+          x1={width} y1={height/2} x2={width/2} y2={height}
+          stroke="transparent"
+          strokeWidth="12"
+          style={{ cursor: 'se-resize' }}
+          onMouseDown={handleResizeStart('se')}
+        />
+        <line
+          x1={width/2} y1={height} x2={0} y2={height/2}
+          stroke="transparent"
+          strokeWidth="12"
+          style={{ cursor: 'sw-resize' }}
+          onMouseDown={handleResizeStart('sw')}
+        />
+        <line
+          x1={0} y1={height/2} x2={width/2} y2={0}
+          stroke="transparent"
+          strokeWidth="12"
+          style={{ cursor: 'nw-resize' }}
+          onMouseDown={handleResizeStart('nw')}
+        />
+      </svg>
+
+      {/* Label at top */}
+      <div
+        className="absolute px-2 py-1 text-xs font-medium text-white rounded whitespace-nowrap pointer-events-none"
+        style={{
+          backgroundColor: color,
+          left: '50%',
+          top: '-25px',
+          transform: 'translateX(-50%)',
+        }}
+      >
+        {item.config.name || service.name}
       </div>
 
-      {/* Content area for nested items */}
-      <div className="relative flex-1 p-2 overflow-hidden" style={{ height: 'calc(100% - 40px)' }}>
+      {/* Content area */}
+      <div
+        className="absolute overflow-visible"
+        style={{
+          left: width * 0.15,
+          top: height * 0.15,
+          width: width * 0.7,
+          height: height * 0.7,
+        }}
+      >
         {children}
       </div>
-
-      {/* Resize handle */}
-      <div
-        className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize bg-gray-400/50 hover:bg-gray-500/50"
-        style={{
-          clipPath: 'polygon(100% 0, 100% 100%, 0 100%)',
-        }}
-        onMouseDown={(e) => {
-          e.stopPropagation();
-          setIsResizing(true);
-        }}
-      />
     </div>
   );
 };

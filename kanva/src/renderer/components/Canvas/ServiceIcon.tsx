@@ -8,6 +8,7 @@ interface ServiceIconProps {
   isSelected: boolean;
   onSelect: () => void;
   onDragStart: (e: React.MouseEvent) => void;
+  zoom: number;
 }
 
 export const ServiceIcon: React.FC<ServiceIconProps> = ({
@@ -16,6 +17,7 @@ export const ServiceIcon: React.FC<ServiceIconProps> = ({
   isSelected,
   onSelect,
   onDragStart,
+  zoom,
 }) => {
   return (
     <div
@@ -23,8 +25,10 @@ export const ServiceIcon: React.FC<ServiceIconProps> = ({
         isSelected ? 'ring-2 ring-blue-500 shadow-lg' : 'hover:shadow-md'
       }`}
       style={{
-        left: item.position.x,
-        top: item.position.y,
+        left: item.position.x * zoom,
+        top: item.position.y * zoom,
+        transform: `scale(${zoom})`,
+        transformOrigin: 'top left',
       }}
       onMouseDown={(e) => {
         e.stopPropagation();

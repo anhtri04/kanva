@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { ServiceDefinition } from '../../data/services';
 import { CanvasItem } from '../../types/canvas';
 import { CanvasState } from '../../hooks/useCanvasState';
@@ -8,6 +8,10 @@ import { IsometricGrid } from './IsometricGrid';
 interface CanvasProps {
   canvasState: CanvasState;
 }
+
+// Large canvas size for infinite scrolling
+const CANVAS_SIZE = 10000;
+const CANVAS_CENTER = CANVAS_SIZE / 2;
 
 export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
   const {
@@ -22,7 +26,12 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
     undo,
     redo,
     pushAction,
+    viewport,
+    setViewport,
+    viewportToScene,
   } = canvasState;
+  
+  const containerRef = useRef<HTMLDivElement>(null);
 
   // Handle keyboard shortcuts
   useEffect(() => {
@@ -71,19 +80,23 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
         const service: ServiceDefinition = JSON.parse(data);
         
         const rect = e.currentTarget.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        // Get viewport coordinates (relative to container)
+        const viewportX = e.clientX - rect.left;
+        const viewportY = e.clientY - rect.top;
+        
+        // Convert to scene coordinates (infinite canvas space)
+        const scenePos = viewportToScene(viewportX, viewportY);
         
         // Adjust position to center the item on cursor
-        const adjustedX = x - (service.type === 'container' ? (service.defaultWidth || 200) / 2 : 32);
-        const adjustedY = y - (service.type === 'container' ? (service.defaultHeight || 150) / 2 : 32);
+        const adjustedX = scenePos.x - (service.type === 'container' ? (service.defaultWidth || 200) / 2 : 32);
+        const adjustedY = scenePos.y - (service.type === 'container' ? (service.defaultHeight || 150) / 2 : 32);
         
         addItem(service, { x: adjustedX, y: adjustedY });
       } catch (err) {
         console.error('Failed to parse dropped service:', err);
       }
     },
-    [addItem]
+    [addItem, viewportToScene]
   );
 
   const handleDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
@@ -107,8 +120,9 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       let currentY = initialY;
 
       const handleMouseMove = (moveEvent: MouseEvent) => {
-        const deltaX = moveEvent.clientX - startX;
-        const deltaY = moveEvent.clientY - startY;
+        // Calculate delta in viewport space, then convert to scene space
+        const deltaX = (moveEvent.clientX - startX) / viewport.zoom;
+        const deltaY = (moveEvent.clientY - startY) / viewport.zoom;
         currentX = initialX + deltaX;
         currentY = initialY + deltaY;
 
@@ -137,22 +151,49 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       document.addEventListener('mousemove', handleMouseMove);
       document.addEventListener('mouseup', handleMouseUp);
     },
-    [items, updateItemPosition, pushAction]
+    [items, updateItemPosition, pushAction, viewport.zoom]
   );
 
   // Get items that have no parent (top level)
   const topLevelItems = items.filter((item: CanvasItem) => !item.parentId);
 
+  // Handle scroll to update viewport
+  const handleScroll = useCallback(() => {
+    if (containerRef.current) {
+      const { scrollLeft, scrollTop } = containerRef.current;
+      // Invert scroll values to match our coordinate system
+      // scrollLeft increases as we scroll right, so scene moves left (negative)
+      setViewport({
+        ...viewport,
+        scrollX: -scrollLeft / viewport.zoom,
+        scrollY: -scrollTop / viewport.zoom,
+      });
+    }
+  }, [viewport, setViewport]);
+
   return (
     <div
+      ref={containerRef}
       className="w-full h-full relative overflow-auto"
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onClick={() => selectItem(null)}
+      onScroll={handleScroll}
     >
-      <div className="min-w-[800px] min-h-[600px] w-full h-full relative">
+      <div 
+        className="relative"
+        style={{
+          width: CANVAS_SIZE,
+          height: CANVAS_SIZE,
+        }}
+      >
         {/* Isometric Grid Background */}
-        <IsometricGrid gridSize={60} lineColor="#d0d0d0" lineWidth={1} />
+        <IsometricGrid 
+          gridSize={60} 
+          lineColor="#d0d0d0" 
+          lineWidth={1}
+          canvasSize={CANVAS_SIZE}
+        />
         
         {/* Render top-level items */}
         {topLevelItems.map((item: CanvasItem) => (
@@ -164,6 +205,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
             onDragStart={(e) => handleItemDragStart(item.id, e)}
             onResize={(width, height) => updateItemSize(item.id, { width, height })}
             pushAction={pushAction}
+            zoom={viewport.zoom}
           >
             {/* Render child items inside containers */}
             {(() => {
@@ -177,6 +219,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
                   onDragStart={(e) => handleItemDragStart(childItem.id, e)}
                   onResize={(width, height) => updateItemSize(childItem.id, { width, height })}
                   pushAction={pushAction}
+                  zoom={viewport.zoom}
                 />
               ));
             })()}
@@ -185,7 +228,14 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
 
         {/* Empty state hint */}
         {items.length === 0 && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div 
+            className="absolute flex items-center justify-center pointer-events-none"
+            style={{
+              left: CANVAS_CENTER - 200,
+              top: CANVAS_CENTER - 50,
+              width: 400,
+            }}
+          >
             <div className="text-gray-400 text-center">
               <div className="text-lg mb-2">Drag services from the left panel</div>
               <div className="text-sm">Drop them here to build your architecture</div>

@@ -5,6 +5,12 @@ import { useHistory } from './useHistory';
 import { Action, ActionWithMeta } from '../actions/types';
 import { applyAction } from '../actions/apply';
 
+export interface Viewport {
+  scrollX: number;
+  scrollY: number;
+  zoom: number;
+}
+
 export interface CanvasState {
   items: CanvasItem[];
   selectedId: string | null;
@@ -32,12 +38,36 @@ export interface CanvasState {
   updateItemPositionDirect: (id: string, position: Position) => void;
   updateItemSizeDirect: (id: string, size: Size) => void;
   updateItemConfigDirect: (id: string, config: Record<string, any>) => void;
+  
+  // Viewport
+  viewport: Viewport;
+  setViewport: (viewport: Viewport) => void;
+  sceneToViewport: (x: number, y: number) => Position;
+  viewportToScene: (x: number, y: number) => Position;
 }
 
 export const useCanvasState = (): CanvasState => {
   const [items, setItems] = useState<CanvasItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const history = useHistory();
+  
+  // Viewport state for infinite canvas
+  const [viewport, setViewport] = useState<Viewport>({
+    scrollX: 0,
+    scrollY: 0,
+    zoom: 1,
+  });
+  
+  // Coordinate transformation helpers
+  const sceneToViewport = useCallback((x: number, y: number): Position => ({
+    x: (x + viewport.scrollX) * viewport.zoom,
+    y: (y + viewport.scrollY) * viewport.zoom,
+  }), [viewport.scrollX, viewport.scrollY, viewport.zoom]);
+  
+  const viewportToScene = useCallback((x: number, y: number): Position => ({
+    x: (x / viewport.zoom) - viewport.scrollX,
+    y: (y / viewport.zoom) - viewport.scrollY,
+  }), [viewport.scrollX, viewport.scrollY, viewport.zoom]);
 
   // Direct manipulation methods (used by undo/redo)
   const addItemDirect = useCallback((item: CanvasItem) => {
@@ -228,5 +258,9 @@ export const useCanvasState = (): CanvasState => {
     updateItemPositionDirect,
     updateItemSizeDirect,
     updateItemConfigDirect,
+    viewport,
+    setViewport,
+    sceneToViewport,
+    viewportToScene,
   };
 };

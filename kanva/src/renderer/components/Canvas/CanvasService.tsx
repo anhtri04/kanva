@@ -13,6 +13,7 @@ interface CanvasServiceProps {
   onResize: (width: number, height: number) => void;
   pushAction: (action: Action, description: string) => void;
   children?: React.ReactNode;
+  zoom: number;
 }
 
 export const CanvasService: React.FC<CanvasServiceProps> = ({
@@ -23,6 +24,7 @@ export const CanvasService: React.FC<CanvasServiceProps> = ({
   onResize,
   pushAction,
   children,
+  zoom,
 }) => {
   const service = getServiceById(item.serviceId);
 
@@ -40,6 +42,7 @@ export const CanvasService: React.FC<CanvasServiceProps> = ({
         onDragStart={onDragStart}
         onResize={onResize}
         pushAction={pushAction}
+        zoom={zoom}
       >
         {children}
       </ContainerBox>
@@ -53,6 +56,7 @@ export const CanvasService: React.FC<CanvasServiceProps> = ({
       isSelected={isSelected}
       onSelect={onSelect}
       onDragStart={onDragStart}
+      zoom={zoom}
     />
   );
 };
