@@ -13,8 +13,8 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({ isOpen, onToggle, onOpen }
 
   if (!isOpen) {
     return (
-      <div 
-        className="h-full bg-gray-100 border-r border-gray-300 flex flex-col transition-all duration-300 ease-in-out overflow-hidden w-10 cursor-pointer hover:bg-gray-200" 
+      <div
+        className="h-full bg-white border border-gray-300 rounded-xl flex flex-col transition-all duration-300 ease-in-out overflow-hidden w-10 cursor-pointer hover:bg-gray-50 shadow-sm"
         onClick={onOpen}
       >
         <div className="w-full h-full flex items-center justify-center [writing-mode:vertical-rl] [text-orientation:mixed] text-xs font-medium text-gray-600 select-none">
@@ -25,7 +25,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({ isOpen, onToggle, onOpen }
   }
 
   return (
-    <div className="h-full bg-gray-100 border-r border-gray-300 flex flex-col transition-all duration-300 ease-in-out overflow-hidden w-[280px]">
+    <div className="h-full bg-white border border-gray-300 rounded-xl flex flex-col transition-all duration-300 ease-in-out overflow-hidden w-[280px] shadow-sm">
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-300 bg-white">
         <span className="text-sm font-semibold text-gray-800">Shapes</span>
         <button 

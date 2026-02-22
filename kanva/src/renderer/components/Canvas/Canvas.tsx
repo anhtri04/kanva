@@ -145,8 +145,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
 
   return (
     <div
-      className="flex-1 bg-gray-50 relative overflow-auto"
-
+      className="w-full h-full relative overflow-auto"
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onClick={() => selectItem(null)}
