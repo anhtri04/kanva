@@ -44,6 +44,12 @@ export interface CanvasState {
   setViewport: (viewport: Viewport) => void;
   sceneToViewport: (x: number, y: number) => Position;
   viewportToScene: (x: number, y: number) => Position;
+  
+  // Zoom controls
+  zoomIn: () => void;
+  zoomOut: () => void;
+  setZoom: (zoom: number) => void;
+  resetZoom: () => void;
 }
 
 export const useCanvasState = (): CanvasState => {
@@ -57,6 +63,40 @@ export const useCanvasState = (): CanvasState => {
     scrollY: 0,
     zoom: 1,
   });
+  
+  // Zoom constants
+  const MIN_ZOOM = 0.1;
+  const MAX_ZOOM = 3.0;
+  const ZOOM_STEP = 0.1;
+  
+  // Zoom control functions
+  const zoomIn = useCallback(() => {
+    setViewport(prev => ({
+      ...prev,
+      zoom: Math.min(MAX_ZOOM, prev.zoom + ZOOM_STEP)
+    }));
+  }, []);
+  
+  const zoomOut = useCallback(() => {
+    setViewport(prev => ({
+      ...prev,
+      zoom: Math.max(MIN_ZOOM, prev.zoom - ZOOM_STEP)
+    }));
+  }, []);
+  
+  const setZoom = useCallback((zoom: number) => {
+    setViewport(prev => ({
+      ...prev,
+      zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom))
+    }));
+  }, []);
+  
+  const resetZoom = useCallback(() => {
+    setViewport(prev => ({
+      ...prev,
+      zoom: 1
+    }));
+  }, []);
   
   // Coordinate transformation helpers
   const sceneToViewport = useCallback((x: number, y: number): Position => ({
@@ -262,5 +302,10 @@ export const useCanvasState = (): CanvasState => {
     setViewport,
     sceneToViewport,
     viewportToScene,
+    zoomIn,
+    zoomOut,
+    setZoom,
+    resetZoom,
   };
 };
+

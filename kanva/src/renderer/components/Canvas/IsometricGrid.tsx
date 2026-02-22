@@ -5,6 +5,7 @@ interface IsometricGridProps {
   lineColor?: string;
   lineWidth?: number;
   canvasSize: number;
+  zoom: number;
 }
 
 export const IsometricGrid: React.FC<IsometricGridProps> = ({
@@ -12,6 +13,7 @@ export const IsometricGrid: React.FC<IsometricGridProps> = ({
   lineColor = '#d0d0d0',
   lineWidth = 1,
   canvasSize,
+  zoom,
 }) => {
   // For isometric grid, we use a diamond pattern
   // Each diamond is 120x60 pixels (2:1 aspect ratio)
@@ -109,10 +111,10 @@ export const IsometricGrid: React.FC<IsometricGridProps> = ({
   
   return (
     <svg
-      className="absolute inset-0 w-full h-full pointer-events-none"
+      className="absolute top-0 left-0 w-full h-full pointer-events-none"
       style={{ 
-        minWidth: '100%', 
-        minHeight: '100%',
+        transform: `scale(${zoom})`,
+        transformOrigin: 'top left',
       }}
       viewBox={`0 0 ${canvasSize} ${canvasSize}`}
     >

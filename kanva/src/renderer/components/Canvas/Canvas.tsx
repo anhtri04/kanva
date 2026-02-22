@@ -7,13 +7,14 @@ import { IsometricGrid } from './IsometricGrid';
 
 interface CanvasProps {
   canvasState: CanvasState;
+  onContainerRef?: (ref: HTMLDivElement | null) => void;
 }
 
 // Large canvas size for infinite scrolling
 const CANVAS_SIZE = 10000;
 const CANVAS_CENTER = CANVAS_SIZE / 2;
 
-export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
+export const Canvas: React.FC<CanvasProps> = ({ canvasState, onContainerRef }) => {
   const {
     items,
     selectedId,
@@ -29,9 +30,19 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
     viewport,
     setViewport,
     viewportToScene,
+    zoomIn,
+    zoomOut,
+    resetZoom,
   } = canvasState;
   
   const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Pass container ref to parent for minimap navigation
+  useEffect(() => {
+    if (onContainerRef) {
+      onContainerRef(containerRef.current);
+    }
+  }, [onContainerRef]);
 
   // Handle keyboard shortcuts
   useEffect(() => {
@@ -62,11 +73,32 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
         redo();
         return;
       }
+      
+      // Zoom In: Ctrl+Plus or Ctrl+Equal
+      if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '=')) {
+        e.preventDefault();
+        zoomIn();
+        return;
+      }
+      
+      // Zoom Out: Ctrl+Minus
+      if ((e.ctrlKey || e.metaKey) && e.key === '-') {
+        e.preventDefault();
+        zoomOut();
+        return;
+      }
+      
+      // Reset Zoom: Ctrl+0
+      if ((e.ctrlKey || e.metaKey) && e.key === '0') {
+        e.preventDefault();
+        resetZoom();
+        return;
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedId, removeItem, undo, redo]);
+  }, [selectedId, removeItem, undo, redo, zoomIn, zoomOut, resetZoom]);
 
   // Handle drop from left panel
   const handleDrop = useCallback(
@@ -170,6 +202,18 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       });
     }
   }, [viewport, setViewport]);
+  
+  // Handle wheel for zoom (Ctrl+Scroll)
+  const handleWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      if (e.deltaY < 0) {
+        zoomIn();
+      } else {
+        zoomOut();
+      }
+    }
+  }, [zoomIn, zoomOut]);
 
   return (
     <div
@@ -179,6 +223,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
       onDragOver={handleDragOver}
       onClick={() => selectItem(null)}
       onScroll={handleScroll}
+      onWheel={handleWheel}
     >
       <div 
         className="relative"
@@ -193,6 +238,7 @@ export const Canvas: React.FC<CanvasProps> = ({ canvasState }) => {
           lineColor="#d0d0d0" 
           lineWidth={1}
           canvasSize={CANVAS_SIZE}
+          zoom={viewport.zoom}
         />
         
         {/* Render top-level items */}
