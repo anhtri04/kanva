@@ -132,6 +132,10 @@ export const Layout: React.FC = () => {
             onResetZoom={canvasState.resetZoom}
             isMinimapOpen={isMinimapOpen}
             onToggleMinimap={toggleMinimap}
+            canUndo={canvasState.canUndo}
+            canRedo={canvasState.canRedo}
+            onUndo={canvasState.undo}
+            onRedo={canvasState.redo}
           />
         </div>
       </div>
