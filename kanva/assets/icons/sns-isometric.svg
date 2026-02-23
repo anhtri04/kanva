@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — just enough to feel hand-drawn, not chaotic -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Even subtler for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft glow for elements -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft diagonal hatch for face shading (subtle) -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#880E4F" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#AD1457" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#AD1457" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#E91E8C" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+
+  <!-- top face border — clean but slightly wobbly -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#880E4F" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#AD1457" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Signal rings         -->
+  <!-- ====================== -->
+
+  <!-- Signal ring 1 (inner) -->
+  <ellipse cx="110" cy="58" rx="15" ry="8" fill="none" stroke="#F48FB1" stroke-width="2" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- Signal ring 2 (middle) -->
+  <ellipse cx="110" cy="55" rx="25" ry="12" fill="none" stroke="#F06292" stroke-width="1.8" filter="url(#glow)" opacity="0.8"/>
+
+  <!-- Signal ring 3 (outer) -->
+  <ellipse cx="110" cy="52" rx="35" ry="16" fill="none" stroke="#EC407A" stroke-width="1.5" filter="url(#glow)" opacity="0.7"/>
+
+  <!-- Tower tip base -->
+  <polygon points="105,65 110,62 115,65 110,68" fill="#C2185B" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Tower body           -->
+  <!-- ====================== -->
+
+  <!-- Tower main body -->
+  <path d="M70,85 L100,100 L100,150 L70,135 Z" fill="#6A1040" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Crossbar arm 1 -->
+  <path d="M75,100 L95,110 L95,115 L75,105 Z" fill="#880E4F" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- Crossbar arm 2 -->
+  <path d="M72,120 L98,133 L98,138 L72,125 Z" fill="#880E4F" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- Vertical support -->
+  <line x1="85" y1="108" x2="85" y2="142" stroke="#2C1200" stroke-width="1.1" opacity="0.7" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Tower side darker    -->
+  <!-- ====================== -->
+
+  <!-- Tower side body -->
+  <path d="M100,100 L150,75 L150,125 L100,150 Z" fill="#6A1040" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.8"/>
+
+  <!-- Side crossbar -->
+  <path d="M105,115 L145,95 L145,100 L105,120 Z" fill="#880E4F" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)"/>
+
+  <!-- Subscriber endpoint icons -->
+  <!-- Envelope icon -->
+  <g transform="translate(130, 45)">
+    <rect x="0" y="0" width="8" height="6" fill="#F48FB1" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)"/>
+    <path d="M0,0 L4,3 L8,0" fill="none" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)"/>
+  </g>
+
+  <!-- Lambda icon -->
+  <g transform="translate(150, 55)">
+    <polygon points="2,0 6,0 4,6 0,6" fill="#F06292" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)"/>
+  </g>
+
+  <!-- Phone icon -->
+  <g transform="translate(165, 70)">
+    <rect x="0" y="0" width="5" height="8" rx="1" fill="#EC407A" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)"/>
+  </g>
+
+  <!-- ====================== -->
+  <!--   METADATA — top left  -->
+  <!--   parallel to iso edge -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >SNS</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#880E4F" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#880E4F"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >NOTIFICATIONS</text>
+  </g>
+
+</svg>

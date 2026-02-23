@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Sketch wobble — outlines and detail strokes -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018"
+        numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for face fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022"
+        numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- LED / active element glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns — purple Database category -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8"
+        stroke="#6C3483" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#9B59B6" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#6C3483" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#7D3C98" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Wide flat warehouse roof with HVAC unit -->
+  <!-- ====================== -->
+  <!-- Wide roof area -->
+  <polygon points="65,55 155,55 170,68 50,68 65,55"
+    fill="#8E44AD" stroke="#2C1200" stroke-width="1.3"
+    filter="url(#sketch)" opacity="0.9"/>
+  
+  <!-- HVAC unit in center -->
+  <rect x="95" y="48" width="30" height="12" rx="2"
+    fill="#6C3483" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.88"/>
+  <!-- HVAC vents -->
+  <line x1="100" y1="52" x2="120" y2="52" stroke="#2C1200" stroke-width="0.9" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="100" y1="56" x2="120" y2="56" stroke="#2C1200" stroke-width="0.9" opacity="0.7" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Warehouse facade with five window bays -->
+  <!-- ====================== -->
+  <!-- Main building face -->
+  <rect x="55" y="90" width="45" height="50" rx="2"
+    fill="#5B2C6F" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.9"/>
+  
+  <!-- Window bays -->
+  <!-- Window 1 -->
+  <rect x="58" y="95" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 2 -->
+  <rect x="68" y="95" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 3 -->
+  <rect x="78" y="95" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 4 -->
+  <rect x="88" y="95" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 5 -->
+  <rect x="98" y="95" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  
+  <!-- Lower window bays -->
+  <!-- Window 1 -->
+  <rect x="58" y="115" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 2 -->
+  <rect x="68" y="115" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 3 -->
+  <rect x="78" y="115" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 4 -->
+  <rect x="88" y="115" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+  <!-- Window 5 -->
+  <rect x="98" y="115" width="8" height="12" rx="1"
+    fill="#40AAFF" stroke="#2C1200" stroke-width="0.9" opacity="0.8" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Warehouse side wall -->
+  <!-- ====================== -->
+  <rect x="125" y="90" width="40" height="50" rx="2"
+    fill="#6C3483" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- METADATA (top-left, -30° parallel to isometric edge) -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="3"
+      filter="url(#sketch)">REDSHIFT</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#6C3483" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#6C3483"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">DATA WAREHOUSE</text>
+  </g>
+
+</svg>

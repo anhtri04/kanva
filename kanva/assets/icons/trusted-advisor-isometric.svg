@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Sketch wobble -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018"
+        numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022"
+        numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- LED glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns - Monitoring dark blue -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8"
+        stroke="#0E2F44" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#154360" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#154360" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#1A5276" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#0E2F44" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#154360" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Lighthouse lamp      -->
+  <!-- ====================== -->
+  <!-- Lamp room base -->
+  <polygon points="95,58 125,58 120,70 100,70"
+    fill="#1A5276" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Fresnel lens (glowing) -->
+  <ellipse cx="110" cy="62" rx="12" ry="6" fill="#FFE040" stroke="#2C1200" stroke-width="1"
+    filter="url(#glow)" opacity="0.9"/>
+
+  <!-- Light beam cone -->
+  <polygon points="100,60 60,40 55,50 98,64"
+    fill="#FFE040" opacity="0.3" filter="url(#glow)"/>
+  <polygon points="100,60 60,40 55,50 98,64"
+    fill="none" stroke="#FFE040" stroke-width="1.5"
+    filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- Beam rays -->
+  <line x1="95" y1="60" x2="70" y2="45" stroke="#FFE040" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+  <line x1="90" y1="62" x2="65" y2="48" stroke="#FFE040" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Lighthouse tower     -->
+  <!-- ====================== -->
+  <!-- Tower body -->
+  <polygon points="65,78 95,94 95,158 65,142"
+    fill="#E8E8E8" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Red horizontal band -->
+  <polygon points="65,100 95,116 95,128 65,112"
+    fill="#C0392B" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Window slit -->
+  <rect x="75" y="108" width="8" height="12" fill="#0A2236" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.8"/>
+
+  <!-- Tower base/cliff -->
+  <path d="M55,140 Q80,155 105,170 L105,175 Q80,160 55,145 Z"
+    fill="#5D6D7E" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Cliff rocks -->
+  <circle cx="70" cy="150" r="4" fill="#4A5568" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.7"/>
+  <circle cx="85" cy="158" r="3" fill="#4A5568" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Tower darker side    -->
+  <!-- ====================== -->
+  <!-- Tower body darker -->
+  <polygon points="95,94 125,78 125,142 95,158"
+    fill="#B8B8B8" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Red band darker -->
+  <polygon points="95,116 125,100 125,112 95,128"
+    fill="#922B21" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Cliff darker side -->
+  <path d="M105,170 Q130,155 155,140 L155,145 Q130,160 105,175 Z"
+    fill="#4A5568" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Cliff rocks darker -->
+  <circle cx="120" cy="155" r="3" fill="#2D3748" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- ====================== -->
+  <!--   METADATA LABEL       -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="3"
+      filter="url(#sketch)">ADVISOR</text>
+    <line x1="22" y1="37" x2="75" y2="37"
+      stroke="#0E2F44" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#0E2F44"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">BEST PRACTICES</text>
+  </g>
+
+</svg>

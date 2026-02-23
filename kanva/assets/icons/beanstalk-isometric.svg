@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — hand-drawn edge feel without chaos -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft LED glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns for Compute (orange) -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#C45E00" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#A84E00" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#C05800" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#FF9A3C" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#C45E00" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#E07010" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Green plant/leaves   -->
+  <!-- ====================== -->
+  <!-- Main stem emerging from center -->
+  <path d="M110,72 Q108,60 105,50" fill="none" stroke="#228B22" stroke-width="3" stroke-linecap="round" filter="url(#sketch)" opacity="0.9"/>
+  
+  <!-- Soil line in pot opening -->
+  <ellipse cx="110" cy="68" rx="12" ry="7" fill="#654321" opacity="0.7" filter="url(#sketch)"/>
+  
+  <!-- Main leaf (left) -->
+  <path d="M105,55 Q85,50 80,60 Q85,70 105,60" fill="#3CB371" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.92"/>
+  <path d="M92,58 L105,60" fill="none" stroke="#228B22" stroke-width="0.8" filter="url(#sketch)" opacity="0.7"/>
+  
+  <!-- Secondary leaf (right) -->
+  <path d="M108,52 Q125,45 130,55 Q125,65 108,58" fill="#32CD32" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.9"/>
+  <path d="M119,53 L108,56" fill="none" stroke="#228B22" stroke-width="0.8" filter="url(#sketch)" opacity="0.7"/>
+  
+  <!-- Small sprouting leaf at top -->
+  <path d="M105,48 Q100,40 95,45" fill="none" stroke="#228B22" stroke-width="2" stroke-linecap="round" filter="url(#sketch)" opacity="0.85"/>
+  <ellipse cx="97" cy="45" rx="4" ry="3" fill="#90EE90" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)" opacity="0.9"/>
+  
+  <!-- Leaf veins -->
+  <line x1="90" y1="58" x2="95" y2="61" stroke="#228B22" stroke-width="0.6" filter="url(#sketch)" opacity="0.6"/>
+  <line x1="122" y1="56" x2="118" y2="59" stroke="#228B22" stroke-width="0.6" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Terracotta pot body  -->
+  <!-- ====================== -->
+  <!-- Pot body -->
+  <path d="M65,95 L95,112 L95,150 L65,133 Z" fill="#A0522D" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.88"/>
+  
+  <!-- Soil line visible -->
+  <path d="M65,105 Q80,115 95,118" fill="none" stroke="#654321" stroke-width="1.5" stroke-linecap="round" filter="url(#sketch)" opacity="0.7"/>
+  <ellipse cx="80" cy="105" rx="10" ry="4" fill="#5D4037" opacity="0.5" filter="url(#sketch)"/>
+  
+  <!-- Terracotta texture -->
+  <path d="M70,115 L90,125" stroke="#8B4513" stroke-width="0.7" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  <path d="M68,125 L88,135" stroke="#8B4513" stroke-width="0.7" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  <path d="M72,130 L92,140" stroke="#8B4513" stroke-width="0.7" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  
+  <!-- Rim/band detail -->
+  <path d="M65,108 L95,121" stroke="#8B4513" stroke-width="1.5" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Pot darker side      -->
+  <!-- ====================== -->
+  <!-- Pot body darker -->
+  <path d="M95,112 L125,95 L125,133 L95,150 Z" fill="#8B4513" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.88"/>
+  
+  <!-- Soil line -->
+  <path d="M95,118 Q110,115 125,105" fill="none" stroke="#4A3728" stroke-width="1.5" stroke-linecap="round" filter="url(#sketch)" opacity="0.7"/>
+  <ellipse cx="110" cy="105" rx="10" ry="4" fill="#4A3728" opacity="0.5" filter="url(#sketch)"/>
+  
+  <!-- Root system visible at base -->
+  <path d="M105,135 Q100,145 95,150" fill="none" stroke="#8B7355" stroke-width="1.2" stroke-linecap="round" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M110,138 Q108,145 105,152" fill="none" stroke="#8B7355" stroke-width="1" stroke-linecap="round" filter="url(#sketch)" opacity="0.5"/>
+  <path d="M115,136 Q118,145 122,148" fill="none" stroke="#8B7355" stroke-width="0.9" stroke-linecap="round" filter="url(#sketch)" opacity="0.5"/>
+  
+  <!-- Small root tendrils -->
+  <path d="M100,145 Q98,152 96,155" fill="none" stroke="#8B7355" stroke-width="0.7" stroke-linecap="round" filter="url(#sketch)" opacity="0.5"/>
+  <path d="M115,145 Q117,152 119,155" fill="none" stroke="#8B7355" stroke-width="0.7" stroke-linecap="round" filter="url(#sketch)" opacity="0.5"/>
+  
+  <!-- Rim detail -->
+  <path d="M95,121 L125,108" stroke="#654321" stroke-width="1.5" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- ====================== -->
+  <!--   METADATA             -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >BEANSTALK</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#C45E00" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#C45E00"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >APP PLATFORM</text>
+  </g>
+
+</svg>

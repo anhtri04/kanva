@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Sketch wobble — outlines and detail strokes -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018"
+        numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for face fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022"
+        numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- LED / active element glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns — purple Database category -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8"
+        stroke="#6C3483" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#9B59B6" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#6C3483" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#7D3C98" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Three cylinder tops in triangle cluster -->
+  <!-- ====================== -->
+  <!-- Cylinder 1 (top) -->
+  <ellipse cx="110" cy="55" rx="18" ry="12"
+    fill="#8E44AD" stroke="#2C1200" stroke-width="1.3"
+    filter="url(#sketch)" opacity="0.88"/>
+  <!-- Cylinder 2 (left) -->
+  <ellipse cx="90" cy="72" rx="18" ry="12"
+    fill="#8E44AD" stroke="#2C1200" stroke-width="1.3"
+    filter="url(#sketch)" opacity="0.88"/>
+  <!-- Cylinder 3 (right) -->
+  <ellipse cx="130" cy="72" rx="18" ry="12"
+    fill="#8E44AD" stroke="#2C1200" stroke-width="1.3"
+    filter="url(#sketch)" opacity="0.88"/>
+  
+  <!-- Connector lines between cylinders -->
+  <line x1="100" y1="58" x2="100" y2="68" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="120" y1="58" x2="120" y2="68" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="105" y1="72" x2="115" y2="72" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  
+  <!-- Glowing connection dots -->
+  <circle cx="110" cy="65" r="3" fill="#40FF80" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="100" cy="72" r="3" fill="#40FF80" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="120" cy="72" r="3" fill="#40FF80" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Cylinder bodies -->
+  <!-- ====================== -->
+  <path d="M85,78 Q80,100 80,120 Q80,140 85,150" fill="none" stroke="#5B2C6F" stroke-width="1.5" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="75" y1="100" x2="95" y2="120" stroke="#5B2C6F" stroke-width="1.3" opacity="0.6" filter="url(#sketch)"/>
+  <line x1="75" y1="130" x2="95" y2="150" stroke="#5B2C6F" stroke-width="1.3" opacity="0.6" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Cylinder bodies -->
+  <!-- ====================== -->
+  <path d="M135,78 Q140,100 140,120 Q140,140 135,150" fill="none" stroke="#6C3483" stroke-width="1.5" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="125" y1="100" x2="145" y2="120" stroke="#6C3483" stroke-width="1.3" opacity="0.6" filter="url(#sketch)"/>
+  <line x1="125" y1="130" x2="145" y2="150" stroke="#6C3483" stroke-width="1.3" opacity="0.6" filter="url(#sketch)"/>
+
+  <!-- METADATA (top-left, -30° parallel to isometric edge) -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="3"
+      filter="url(#sketch)">AURORA</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#6C3483" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#6C3483"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">CLUSTER DB</text>
+  </g>
+
+</svg>

@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — just enough to feel hand-drawn, not chaotic -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Even subtler for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns for teal -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#0E6655" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#117A65" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#117A65" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#17A589" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#0E6655" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#117A65" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   SCROLL & BLUEPRINT   -->
+  <!-- ====================== -->
+
+  <!-- Unrolled scroll surface (blueprint paper) -->
+  <polygon points="55,72 165,72 165,98 55,98"
+    fill="#F8F9FA" stroke="#2C1200" stroke-width="1.2"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.95"/>
+
+  <!-- Blueprint grid lines -->
+  <line x1="75" y1="72" x2="75" y2="98" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+  <line x1="95" y1="72" x2="95" y2="98" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+  <line x1="115" y1="72" x2="115" y2="98" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+  <line x1="135" y1="72" x2="135" y2="98" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+  <line x1="155" y1="72" x2="155" y2="98" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+  
+  <line x1="55" y1="78" x2="165" y2="78" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+  <line x1="55" y1="85" x2="165" y2="85" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+  <line x1="55" y1="92" x2="165" y2="92" stroke="#17A589" stroke-width="0.4" opacity="0.3" filter="url(#sketch)"/>
+
+  <!-- Infrastructure schematic: Server boxes -->
+  <rect x="65" y="80" width="20" height="12" fill="none" stroke="#0E6655" stroke-width="1" opacity="0.8" filter="url(#sketch)"/>
+  <line x1="70" y1="84" x2="80" y2="84" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+  <line x1="70" y1="87" x2="78" y2="87" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+
+  <rect x="95" y="80" width="20" height="12" fill="none" stroke="#0E6655" stroke-width="1" opacity="0.8" filter="url(#sketch)"/>
+  <line x1="100" y1="84" x2="110" y2="84" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+  <line x1="100" y1="87" x2="108" y2="87" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+
+  <rect x="125" y="80" width="20" height="12" fill="none" stroke="#0E6655" stroke-width="1" opacity="0.8" filter="url(#sketch)"/>
+  <line x1="130" y1="84" x2="140" y2="84" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+  <line x1="130" y1="87" x2="138" y2="87" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+
+  <!-- Connection arrows -->
+  <path d="M85,86 L92,86 L90,84 L92,86 L90,88" fill="none" stroke="#0E6655" stroke-width="0.8" opacity="0.7" filter="url(#sketch)"/>
+  <path d="M115,86 L122,86 L120,84 L122,86 L120,88" fill="none" stroke="#0E6655" stroke-width="0.8" opacity="0.7" filter="url(#sketch)"/>
+
+  <!-- Database cylinder -->
+  <ellipse cx="145" cy="90" rx="6" ry="3" fill="none" stroke="#0E6655" stroke-width="1" opacity="0.8" filter="url(#sketch)"/>
+  <line x1="139" y1="90" x2="139" y2="96" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+  <line x1="151" y1="90" x2="151" y2="96" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+  <path d="M139,96 Q145,99 151,96" fill="none" stroke="#0E6655" stroke-width="0.8" opacity="0.6" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE - SCROLL ROLL -->
+  <!-- ====================== -->
+
+  <!-- Scroll roll at bottom -->
+  <rect x="50" y="98" width="60" height="8" rx="2" fill="#D4C4A8" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE - TABLE EDGE -->
+  <!-- ====================== -->
+
+  <!-- Table edge darker side -->
+  <path d="M110,102 170,72 170,78 110,108 Z" fill="#0B5345" stroke="#2C1200" stroke-width="1" opacity="0.6" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   PENCIL/STYLUS        -->
+  <!-- ====================== -->
+
+  <!-- Pencil body -->
+  <line x1="90" y1="55" x2="140" y2="35" stroke="#F4D03F" stroke-width="4" stroke-linecap="round" filter="url(#sketch)" opacity="0.9"/>
+  
+  <!-- Pencil ferrule -->
+  <line x1="88" y1="56" x2="93" y2="54" stroke="#95A5A6" stroke-width="4" stroke-linecap="butt" filter="url(#sketch)"/>
+  
+  <!-- Pencil tip -->
+  <path d="M138,36 L140,35 L142,36" fill="#2C1200" stroke="#2C1200" stroke-width="1" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   METADATA — top left  -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >CFN</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#0E6655" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#0E6655"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >INFRA AS CODE</text>
+  </g>
+
+</svg>

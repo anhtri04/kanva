@@ -37,9 +37,9 @@ export const ServiceIcon: React.FC<ServiceIconProps> = ({
       }}
     >
       <div className="flex flex-col items-center gap-1">
-        <div className="w-16 h-16">
+        <div className="w-36 h-36">
           <img
-            src={service.iconPath}
+            src={service.isometricIconPath}
             alt={service.name}
             className="w-full h-full object-contain"
             draggable={false}

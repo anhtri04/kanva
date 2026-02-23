@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Sketch wobble -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018"
+        numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022"
+        numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="0.8" xChannelSelector="R" yColorSelector="G"/>
+    </filter>
+
+    <!-- LED glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns - Monitoring dark blue -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8"
+        stroke="#0E2F44" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#154360" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#154360" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#1A5276" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#0E2F44" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#154360" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Clock with Line Chart -->
+  <!-- ====================== -->
+  <!-- Clock face circle -->
+  <ellipse cx="110" cy="68" rx="35" ry="20"
+    fill="none" stroke="#2C1200" stroke-width="1.5"
+    filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Hour markers -->
+  <line x1="110" y1="50" x2="110" y2="54" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.8"/>
+  <line x1="110" y1="82" x2="110" y2="86" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.8"/>
+  <line x1="75" y1="68" x2="79" y2="68" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.8"/>
+  <line x1="141" y1="68" x2="145" y2="68" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.8"/>
+
+  <!-- Line chart inside clock -->
+  <polyline points="80,72 95,64 110,70 125,58 140,62"
+    fill="none" stroke="#4A9FD6" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round"
+    filter="url(#sketch)" opacity="0.95"/>
+
+  <!-- Data points on chart -->
+  <circle cx="80" cy="72" r="2.5" fill="#4A9FD6" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="95" cy="64" r="2.5" fill="#4A9FD6" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="110" cy="70" r="2.5" fill="#4A9FD6" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="125" cy="58" r="2.5" fill="#4A9FD6" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="140" cy="62" r="2.5" fill="#4A9FD6" stroke="#2C1200" stroke-width="1" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Clock housing        -->
+  <!-- ====================== -->
+  <!-- Vertical housing lines -->
+  <line x1="60" y1="78" x2="60" y2="132" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.7"/>
+  <line x1="100" y1="98" x2="100" y2="152" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- Horizontal bands -->
+  <line x1="55" y1="95" x2="105" y2="120" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.6"/>
+  <line x1="55" y1="115" x2="105" y2="140" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Clock housing darker -->
+  <!-- ====================== -->
+  <!-- Vertical lines -->
+  <line x1="120" y1="98" x2="120" y2="152" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.7"/>
+  <line x1="160" y1="78" x2="160" y2="132" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- Alarm bell on top -->
+  <path d="M100,38 Q110,32 120,38" fill="none" stroke="#2C1200" stroke-width="1.5"
+    filter="url(#sketch)" opacity="0.85"/>
+  <line x1="105" y1="36" x2="105" y2="42" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.8"/>
+  <line x1="115" y1="36" x2="115" y2="42" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.8"/>
+
+  <!-- ====================== -->
+  <!--   METADATA LABEL       -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="3"
+      filter="url(#sketch)">CLOUDWATCH</text>
+    <line x1="22" y1="37" x2="90" y2="37"
+      stroke="#0E2F44" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#0E2F44"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">MONITORING</text>
+  </g>
+
+</svg>

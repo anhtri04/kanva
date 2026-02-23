@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Sketch wobble -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018"
+        numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022"
+        numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- LED glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns - Monitoring dark blue -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8"
+        stroke="#0E2F44" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#154360" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#154360" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#1A5276" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#0E2F44" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#154360" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Rising Bar Chart     -->
+  <!-- ====================== -->
+  <!-- Bar 1 (shortest) -->
+  <polygon points="65,78 75,83 75,95 65,90"
+    fill="#4A72A8" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+  <polygon points="75,83 85,78 85,90 75,95"
+    fill="#3D5A87" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+  <polygon points="65,78 75,83 85,78 75,73"
+    fill="#5B82B8" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Bar 2 -->
+  <polygon points="85,73 95,78 95,92 85,87"
+    fill="#3D5A87" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+  <polygon points="95,78 105,73 105,87 95,92"
+    fill="#2E4A76" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+  <polygon points="85,73 95,78 105,73 95,68"
+    fill="#4A6A97" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Bar 3 -->
+  <polygon points="105,68 115,73 115,89 105,84"
+    fill="#2E4A76" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+  <polygon points="115,73 125,68 125,84 115,89"
+    fill="#1F3A66" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+  <polygon points="105,68 115,73 125,68 115,63"
+    fill="#3D5A87" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Bar 4 (tallest) -->
+  <polygon points="125,63 135,68 135,86 125,81"
+    fill="#1F3A66" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.95"/>
+  <polygon points="135,68 145,63 145,81 135,86"
+    fill="#102A56" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.95"/>
+  <polygon points="125,63 135,68 145,63 135,58"
+    fill="#2E4A76" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.95"/>
+
+  <!-- Upward trend arrow above tallest bar -->
+  <g filter="url(#glow)">
+    <line x1="135" y1="52" x2="135" y2="38" stroke="#52C97A" stroke-width="2.5"
+      stroke-linecap="round" filter="url(#sketch)" opacity="0.95"/>
+    <polygon points="130,42 135,34 140,42" fill="#52C97A" stroke="#2C1200" stroke-width="1"
+      filter="url(#sketch)" opacity="0.9"/>
+  </g>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Chart platform       -->
+  <!-- ====================== -->
+  <!-- Platform grid lines -->
+  <line x1="60" y1="95" x2="60" y2="145" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+  <line x1="80" y1="105" x2="80" y2="155" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+  <line x1="100" y1="115" x2="100" y2="165" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+
+  <!-- Horizontal platform bands -->
+  <line x1="55" y1="110" x2="105" y2="135" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.4"/>
+  <line x1="55" y1="130" x2="105" y2="155" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.4"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Platform darker      -->
+  <!-- ====================== -->
+  <!-- Grid lines -->
+  <line x1="120" y1="115" x2="120" y2="165" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+  <line x1="140" y1="105" x2="140" y2="155" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+  <line x1="160" y1="95" x2="160" y2="145" stroke="#2C1200" stroke-width="1"
+    filter="url(#sketch)" opacity="0.5"/>
+
+  <!-- Horizontal bands -->
+  <line x1="115" y1="135" x2="165" y2="110" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.4"/>
+  <line x1="115" y1="155" x2="165" y2="130" stroke="#2C1200" stroke-width="0.8"
+    filter="url(#sketch)" opacity="0.4"/>
+
+  <!-- ====================== -->
+  <!--   METADATA LABEL       -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="2"
+      filter="url(#sketch)">COST EXPLORER</text>
+    <line x1="22" y1="37" x2="100" y2="37"
+      stroke="#0E2F44" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#0E2F44"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">COST ANALYSIS</text>
+  </g>
+
+</svg>

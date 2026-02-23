@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — just enough to feel hand-drawn, not chaotic -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Even subtler for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft glow for elements -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft diagonal hatch for face shading (subtle) -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#880E4F" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#AD1457" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#AD1457" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#E91E8C" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+
+  <!-- top face border — clean but slightly wobbly -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#880E4F" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#AD1457" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Bridge roadway       -->
+  <!-- ====================== -->
+
+  <!-- Bridge deck -->
+  <path d="M60,70 L160,70 L150,85 L70,85 Z" fill="#C2185B" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Arrow chevrons showing event direction -->
+  <path d="M80,77 L90,77 L87,75 M90,77 L87,79" fill="none" stroke="#2C1200" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+  <path d="M100,77 L110,77 L107,75 M110,77 L107,79" fill="none" stroke="#2C1200" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+  <path d="M120,77 L130,77 L127,75 M130,77 L127,79" fill="none" stroke="#2C1200" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Event squares on bridge -->
+  <rect x="75" y="72" width="6" height="6" fill="#F48FB1" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)"/>
+  <rect x="100" y="72" width="6" height="6" fill="#F06292" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)"/>
+  <rect x="125" y="72" width="6" height="6" fill="#EC407A" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Bridge arch pillar   -->
+  <!-- ====================== -->
+
+  <!-- Left pillar -->
+  <path d="M65,85 L95,100 L95,155 L65,140 Z" fill="#6A1040" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Arch curve (stone texture lines) -->
+  <path d="M70,95 Q80,90 90,97" fill="none" stroke="#2C1200" stroke-width="1" opacity="0.6" filter="url(#sketch)"/>
+  <path d="M70,110 Q80,105 90,112" fill="none" stroke="#2C1200" stroke-width="1" opacity="0.6" filter="url(#sketch)"/>
+  <path d="M70,125 Q80,120 90,127" fill="none" stroke="#2C1200" stroke-width="1" opacity="0.6" filter="url(#sketch)"/>
+
+  <!-- Pillar base -->
+  <path d="M65,140 L95,155 L100,160 L70,145 Z" fill="#880E4F" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Second pillar darker -->
+  <!-- ====================== -->
+
+  <!-- Right pillar -->
+  <path d="M115,90 L160,68 L160,130 L115,152 Z" fill="#6A1040" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.8"/>
+
+  <!-- Arch texture -->
+  <path d="M125,85 Q140,78 155,83" fill="none" stroke="#2C1200" stroke-width="1" opacity="0.5" filter="url(#sketch)"/>
+  <path d="M125,100 Q140,93 155,98" fill="none" stroke="#2C1200" stroke-width="1" opacity="0.5" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   METADATA — top left  -->
+  <!--   parallel to iso edge -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >EVENTBRIDGE</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#880E4F" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#880E4F"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >EVENT BUS</text>
+  </g>
+
+</svg>

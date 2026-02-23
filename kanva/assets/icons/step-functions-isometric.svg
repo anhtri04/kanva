@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — just enough to feel hand-drawn, not chaotic -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Even subtler for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft glow for elements -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft diagonal hatch for face shading (subtle) -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#880E4F" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#AD1457" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#AD1457" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#E91E8C" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+
+  <!-- top face border — clean but slightly wobbly -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#880E4F" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#AD1457" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Landing platform     -->
+  <!-- ====================== -->
+
+  <!-- Top landing platform -->
+  <polygon points="135,55 155,65 145,70 125,60" fill="#F48FB1" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- Finish flag/checkmark -->
+  <path d="M140,60 L145,57 L148,62" fill="none" stroke="#2C1200" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"/>
+  <line x1="140" y1="60" x2="140" y2="68" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Staircase risers     -->
+  <!-- ====================== -->
+
+  <!-- Step 1 (bottom) -->
+  <path d="M55,135 L85,150 L85,158 L55,143 Z" fill="#6A1040" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+  <path d="M55,135 L85,150 L100,143 L70,128 Z" fill="#880E4F" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- Step 2 -->
+  <path d="M70,118 L100,133 L100,143 L70,128 Z" fill="#7A1A52" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+  <path d="M70,118 L100,133 L115,125 L85,110 Z" fill="#9A205C" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- Step 3 -->
+  <path d="M85,100 L115,115 L115,125 L85,110 Z" fill="#8A1C58" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+  <path d="M85,100 L115,115 L130,107 L100,92 Z" fill="#AA2264" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- Step 4 -->
+  <path d="M100,82 L130,97 L130,107 L100,92 Z" fill="#9A205C" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+  <path d="M100,82 L130,97 L140,92 L110,77 Z" fill="#BA2870" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- Step 5 (top) -->
+  <path d="M110,68 L140,83 L140,92 L110,77 Z" fill="#AA2264" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Staircase side wall  -->
+  <!-- ====================== -->
+
+  <!-- Side wall -->
+  <path d="M110,102 L140,88 L140,148 L110,162 Z" fill="#6A1040" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Horizontal step lines on wall -->
+  <line x1="115" y1="110" x2="135" y2="100" stroke="#2C1200" stroke-width="1" opacity="0.5" filter="url(#sketch)"/>
+  <line x1="115" y1="125" x2="135" y2="115" stroke="#2C1200" stroke-width="1" opacity="0.5" filter="url(#sketch)"/>
+  <line x1="115" y1="140" x2="135" y2="130" stroke="#2C1200" stroke-width="1" opacity="0.5" filter="url(#sketch)"/>
+
+  <!-- Ascending arrow cursor -->
+  <g transform="translate(75, 115)">
+    <path d="M0,10 L5,0 L10,10" fill="#F48FB1" stroke="#2C1200" stroke-width="1" filter="url(#sketch)"/>
+    <line x1="5" y1="10" x2="5" y2="20" stroke="#2C1200" stroke-width="1" filter="url(#sketch)"/>
+  </g>
+
+  <!-- ====================== -->
+  <!--   METADATA — top left  -->
+  <!--   parallel to iso edge -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >STEP FN</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#880E4F" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#880E4F"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >WORKFLOW</text>
+  </g>
+
+</svg>

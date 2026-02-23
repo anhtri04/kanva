@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1A5276" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#1F618D" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#1F618D" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <!-- TOP FACE -->
+  <polygon points="110,34 170,68 110,102 50,68" fill="#2E86C1" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68" fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68" fill="none" stroke="#2C1200" stroke-width="1.8" stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- LEFT FACE -->
+  <polygon points="50,68 110,102 110,172 50,138" fill="#1A5276" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138" fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138" fill="none" stroke="#2C1200" stroke-width="1.8" stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- RIGHT FACE -->
+  <polygon points="110,102 170,68 170,138 110,172" fill="#1F618D" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172" fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172" fill="none" stroke="#2C1200" stroke-width="1.8" stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- LEFT FACE DETAILS - Door Panel with { } braces -->
+  <path d="M55,85 L105,113 L105,155 L55,127 Z" fill="#154360" stroke="#2C1200" stroke-width="1.3" stroke-linejoin="round" filter="url(#sketch)" opacity="0.7"/>
+  <!-- Door panel inner -->
+  <path d="M60,88 L100,111 L100,148 L60,125 Z" fill="#1A5276" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.8"/>
+  <!-- { } braces embossed -->
+  <text x="65" y="115" font-family="'Courier New', monospace" font-size="20" fill="#5DADE2" filter="url(#sketch)">{</text>
+  <text x="85" y="115" font-family="'Courier New', monospace" font-size="20" fill="#5DADE2" filter="url(#sketch)">}</text>
+  <!-- Door handle -->
+  <line x1="95" y1="100" x2="95" y2="115" stroke="#2C1200" stroke-width="2" stroke-linecap="round" filter="url(#sketch)"/>
+  <circle cx="93" cy="107" r="2" fill="#5DADE2" filter="url(#sketch)"/>
+
+  <!-- RIGHT FACE DETAILS - Door Frame Side -->
+  <path d="M115,113 L165,85 L165,127 L115,155 Z" fill="#1A5276" stroke="#2C1200" stroke-width="1.3" stroke-linejoin="round" filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- TOP FACE DETAILS - Door Frame Lintel with API symbol -->
+  <!-- Lintel block -->
+  <path d="M75,60 L110,79 L145,60 L110,41 Z" fill="#2874A6" stroke="#2C1200" stroke-width="1.4" stroke-linejoin="round" filter="url(#sketch)" opacity="0.9"/>
+  <!-- Keyhole / API bracket symbol -->
+  <path d="M105,55 L115,55 L115,60 L112,60 L112,65 L108,65 L108,60 L105,60 Z" fill="#5DADE2" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.9"/>
+  <!-- Frame edges -->
+  <line x1="75" y1="60" x2="75" y2="85" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.7"/>
+  <line x1="145" y1="60" x2="145" y2="85" stroke="#2C1200" stroke-width="1.2" filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- Glow through door opening -->
+  <ellipse cx="110" cy="110" rx="15" ry="8" fill="#5DADE2" filter="url(#glow)" opacity="0.2"/>
+
+  <!-- METADATA -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34" font-family="'Courier New', monospace" font-size="12" font-weight="bold" fill="#2C1200" letter-spacing="3" filter="url(#sketch)">API GW</text>
+    <line x1="22" y1="37" x2="64" y2="37" stroke="#1A5276" stroke-width="1" opacity="0.55" stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47" font-family="'Courier New', monospace" font-size="7.5" fill="#1A5276" letter-spacing="1.5" opacity="0.85" filter="url(#sketch)">API GATEWAY</text>
+  </g>
+</svg>

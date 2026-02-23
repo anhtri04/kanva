@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Sketch wobble — outlines and detail strokes -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018"
+        numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for face fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022"
+        numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- LED / active element glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns — purple Database category -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8"
+        stroke="#6C3483" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#9B59B6" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#6C3483" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#7D3C98" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Graph network nodes and edges -->
+  <!-- ====================== -->
+  <!-- Platform base on top -->
+  <ellipse cx="110" cy="75" rx="50" ry="18"
+    fill="#8E44AD" stroke="#2C1200" stroke-width="1.3"
+    filter="url(#sketch)" opacity="0.88"/>
+  
+  <!-- Graph nodes floating above -->
+  <!-- Node 1 (center) -->
+  <circle cx="110" cy="55" r="6" fill="#3ACCD8" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.95"/>
+  <circle cx="110" cy="55" r="9" fill="none" stroke="#3ACCD8" stroke-width="0.8" opacity="0.5" filter="url(#glow)"/>
+  
+  <!-- Node 2 (top-left) -->
+  <circle cx="90" cy="45" r="5" fill="#9B59B6" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.95"/>
+  <circle cx="90" cy="45" r="8" fill="none" stroke="#9B59B6" stroke-width="0.8" opacity="0.5" filter="url(#glow)"/>
+  
+  <!-- Node 3 (top-right) -->
+  <circle cx="130" cy="45" r="5" fill="#A96CD6" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.95"/>
+  <circle cx="130" cy="45" r="8" fill="none" stroke="#A96CD6" stroke-width="0.8" opacity="0.5" filter="url(#glow)"/>
+  
+  <!-- Node 4 (bottom-left) -->
+  <circle cx="80" cy="65" r="5" fill="#E8559A" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.95"/>
+  <circle cx="80" cy="65" r="8" fill="none" stroke="#E8559A" stroke-width="0.8" opacity="0.5" filter="url(#glow)"/>
+  
+  <!-- Node 5 (bottom-right) -->
+  <circle cx="140" cy="65" r="5" fill="#FF9A3C" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.95"/>
+  <circle cx="140" cy="65" r="8" fill="none" stroke="#FF9A3C" stroke-width="0.8" opacity="0.5" filter="url(#glow)"/>
+  
+  <!-- Connecting edges between nodes -->
+  <line x1="95" y1="48" x2="105" y2="53" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="115" y1="53" x2="125" y2="48" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="106" y1="56" x2="84" y2="63" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="114" y1="56" x2="135" y2="63" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="85" y1="65" x2="135" y2="65" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="94" y1="46" x2="126" y2="46" stroke="#2C1200" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Platform base body -->
+  <!-- ====================== -->
+  <path d="M60,88 L100,108 L100,165 L60,145 Z" fill="#5B2C6F" stroke="#2C1200" stroke-width="1.2" opacity="0.9" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Platform base darker side -->
+  <!-- ====================== -->
+  <path d="M120,108 L160,88 L160,145 L120,165 Z" fill="#6C3483" stroke="#2C1200" stroke-width="1.2" opacity="0.9" filter="url(#sketch)"/>
+
+  <!-- METADATA (top-left, -30° parallel to isometric edge) -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="3"
+      filter="url(#sketch)">NEPTUNE</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#6C3483" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#6C3483"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">GRAPH DB</text>
+  </g>
+
+</svg>

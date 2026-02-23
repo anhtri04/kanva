@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <!-- Sketch wobble — outlines and detail strokes -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for face fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- LED / active element glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#006064" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#00838F" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#00838F" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#00BCD4" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- Brain on top face -->
+  <!-- Brain silhouette -->
+  <path d="M85,68 Q85,55 98,52 Q110,48 122,52 Q135,55 135,68 Q135,80 122,83 Q110,86 98,83 Q85,80 85,68 Z"
+    fill="#006064" stroke="#2C1200" stroke-width="1.4" filter="url(#sketch)" opacity="0.9"/>
+  <!-- Brain left hemisphere -->
+  <path d="M98,55 Q92,60 92,68 Q92,76 98,80"
+    fill="none" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.7"/>
+  <!-- Neural network nodes -->
+  <circle cx="105" cy="62" r="2" fill="#00BCD4" filter="url(#glow)" opacity="0.95"/>
+  <circle cx="115" cy="60" r="2" fill="#00BCD4" filter="url(#glow)" opacity="0.95"/>
+  <circle cx="110" cy="72" r="2" fill="#00BCD4" filter="url(#glow)" opacity="0.95"/>
+  <circle cx="100" cy="70" r="2" fill="#00BCD4" filter="url(#glow)" opacity="0.95"/>
+  <circle cx="120" cy="70" r="2" fill="#00BCD4" filter="url(#glow)" opacity="0.95"/>
+  <!-- Synaptic connections -->
+  <line x1="105" y1="62" x2="115" y2="60" stroke="#00BCD4" stroke-width="0.8" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="115" y1="60" x2="110" y2="72" stroke="#00BCD4" stroke-width="0.8" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="105" y1="62" x2="110" y2="72" stroke="#00BCD4" stroke-width="0.8" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="100" y1="70" x2="110" y2="72" stroke="#00BCD4" stroke-width="0.8" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="110" y1="72" x2="120" y2="70" stroke="#00BCD4" stroke-width="0.8" opacity="0.7" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#006064" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- Circuit board traces -->
+  <path d="M58,90 L90,108" stroke="#00838F" stroke-width="1.5" opacity="0.6" filter="url(#sketch)"/>
+  <path d="M55,105 L85,122" stroke="#00838F" stroke-width="1.5" opacity="0.6" filter="url(#sketch)"/>
+  <path d="M58,120 L88,137" stroke="#00838F" stroke-width="1.5" opacity="0.6" filter="url(#sketch)"/>
+  <!-- Circuit via holes -->
+  <circle cx="60" cy="92" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+  <circle cx="58" cy="107" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+  <circle cx="90" cy="108" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+  <circle cx="85" cy="122" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+  <circle cx="88" cy="137" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+  <!-- Chip outline -->
+  <rect x="70" y="125" width="25" height="15" fill="#00474A" stroke="#2C1200" stroke-width="1.2" transform="skewY(26.5)" filter="url(#sketch)" opacity="0.8"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#00838F" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- Circuit board traces -->
+  <path d="M118,108 L150,90" stroke="#006064" stroke-width="1.5" opacity="0.6" filter="url(#sketch)"/>
+  <path d="M118,122 L152,103" stroke="#006064" stroke-width="1.5" opacity="0.6" filter="url(#sketch)"/>
+  <path d="M118,137 L150,119" stroke="#006064" stroke-width="1.5" opacity="0.6" filter="url(#sketch)"/>
+  <!-- Via holes -->
+  <circle cx="120" cy="108" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+  <circle cx="120" cy="122" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+  <circle cx="120" cy="137" r="3" fill="#00474A" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- ====================== -->
+  <!--   METADATA LABEL       -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="3"
+      filter="url(#sketch)">SAGEMAKER</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#006064" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#006064"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">ML PLATFORM</text>
+  </g>
+</svg>

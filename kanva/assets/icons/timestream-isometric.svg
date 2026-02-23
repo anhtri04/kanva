@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Sketch wobble — outlines and detail strokes -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018"
+        numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for face fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022"
+        numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise"
+        scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- LED / active element glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns — purple Database category -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8"
+        stroke="#6C3483" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7"
+        stroke="#7D3C98" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#9B59B6" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#6C3483" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#7D3C98" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none" stroke="#2C1200" stroke-width="1.8"
+    stroke-linejoin="round" filter="url(#sketch)" opacity="0.82"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Hourglass upper bulb -->
+  <!-- ====================== -->
+  <!-- Upper glass bulb -->
+  <ellipse cx="110" cy="55" rx="35" ry="15"
+    fill="rgba(200, 220, 240, 0.3)" stroke="#2C1200" stroke-width="1.3"
+    filter="url(#sketch)" opacity="0.85"/>
+  
+  <!-- Particle dots inside upper bulb -->
+  <circle cx="100" cy="52" r="3" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="110" cy="48" r="2.5" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="120" cy="52" r="3" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="105" cy="58" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="115" cy="58" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Hourglass body left side tapering -->
+  <!-- ====================== -->
+  <!-- Hourglass silhouette -->
+  <path d="M75,100 Q85,115 85,130 Q85,145 75,160" fill="none" stroke="#5B2C6F" stroke-width="2.5" opacity="0.8" filter="url(#sketch)"/>
+  
+  <!-- Glass body -->
+  <path d="M78,105 L78,155 Q78,158 75,160 Q72,158 72,155 L72,105 Z" fill="rgba(200, 220, 240, 0.2)" stroke="#5B2C6F" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  
+  <!-- Data particles in left side -->
+  <circle cx="75" cy="115" r="2.5" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="78" cy="125" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="75" cy="135" r="2.5" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="78" cy="145" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Hourglass darker right side -->
+  <!-- ====================== -->
+  <!-- Hourglass silhouette -->
+  <path d="M145,100 Q135,115 135,130 Q135,145 145,160" fill="none" stroke="#6C3483" stroke-width="2.5" opacity="0.8" filter="url(#sketch)"/>
+  
+  <!-- Glass body -->
+  <path d="M142,105 L142,155 Q142,158 145,160 Q148,158 148,155 L148,105 Z" fill="rgba(180, 200, 220, 0.25)" stroke="#6C3483" stroke-width="1.2" opacity="0.7" filter="url(#sketch)"/>
+  
+  <!-- Data particles in right side -->
+  <circle cx="145" cy="120" r="2.5" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="142" cy="130" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="145" cy="140" r="2.5" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="142" cy="150" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- Data flow stream through waist -->
+  <line x1="110" y1="70" x2="110" y2="95" stroke="#3ACCD8" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#glow)"/>
+  <circle cx="110" cy="80" r="2" fill="#3ACCD8" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="110" cy="88" r="1.5" fill="#3ACCD8" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- Lower bulb base -->
+  <ellipse cx="110" cy="160" rx="25" ry="10"
+    fill="rgba(200, 220, 240, 0.3)" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.85"/>
+  
+  <!-- Accumulated particles at bottom -->
+  <circle cx="105" cy="158" r="2.5" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="110" cy="160" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="115" cy="158" r="2.5" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="102" cy="162" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="108" cy="163" r="1.8" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+  <circle cx="118" cy="162" r="2" fill="#3ACCD8" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- METADATA (top-left, -30° parallel to isometric edge) -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12" font-weight="bold"
+      fill="#2C1200" letter-spacing="3"
+      filter="url(#sketch)">TIMESTREAM</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#6C3483" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5" fill="#6C3483"
+      letter-spacing="1.5" opacity="0.85"
+      filter="url(#sketch)">TIME SERIES</text>
+  </g>
+
+</svg>

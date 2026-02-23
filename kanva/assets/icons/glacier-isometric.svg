@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for fills -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#2E86C1" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#1F618D" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#1F618D" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#AED6F1" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#2E86C1" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#1F618D" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   WATER PLANE          -->
+  <!-- ====================== -->
+  <!-- Horizontal water line across lower third -->
+  <line x1="45" y1="120" x2="175" y2="120"
+    stroke="#2874A6" stroke-width="2" stroke-dasharray="5,3"
+    filter="url(#sketch)" opacity="0.7"/>
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!-- Ice tip with faceted crystal lines -->
+  <polygon points="90,55 110,42 130,55 120,75 100,75"
+    fill="#D6EAF8" stroke="#2C1200" stroke-width="1.4"
+    filter="url(#sketch)" opacity="0.95"/>
+  <!-- Facet lines -->
+  <line x1="110" y1="42" x2="110" y2="75"
+    stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <line x1="90" y1="55" x2="110" y2="58"
+    stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <line x1="130" y1="55" x2="110" y2="58"
+    stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!-- Ice body submerging into water -->
+  <!-- Gradient effect using overlapping polygons -->
+  <polygon points="52,102 108,134 108,145 52,113"
+    fill="#5DADE2" stroke="#2C1200" stroke-width="1.1"
+    filter="url(#sketch)" opacity="0.8"/>
+  <polygon points="52,113 108,145 108,168 52,136"
+    fill="#2874A6" stroke="#2C1200" stroke-width="1.1"
+    filter="url(#sketch)" opacity="0.8"/>
+
+  <!-- Crystal lines on ice face -->
+  <line x1="60" y1="110" x2="80" y2="120"
+    stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+  <line x1="70" y1="125" x2="90" y2="135"
+    stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!-- Underwater ice face in deep teal -->
+  <polygon points="112,134 168,102 168,115 112,147"
+    fill="#1A5276" stroke="#2C1200" stroke-width="1.1"
+    filter="url(#sketch)" opacity="0.75"/>
+  <polygon points="112,147 168,115 168,138 112,170"
+    fill="#154360" stroke="#2C1200" stroke-width="1.1"
+    filter="url(#sketch)" opacity="0.75"/>
+
+  <!-- ====================== -->
+  <!--   METADATA LABEL       -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >GLACIER</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#2E86C1" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#2E86C1"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >COLD ARCHIVE</text>
+  </g>
+
+</svg>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — hand-drawn edge feel without chaos -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft LED glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns for Compute (orange) -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#C45E00" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#A84E00" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#C05800" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#FF9A3C" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#C45E00" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#E07010" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Lightning Bolt       -->
+  <!-- ====================== -->
+  <!-- Bolt base glow -->
+  <ellipse cx="110" cy="72" rx="18" ry="10" fill="#FFD700" opacity="0.3" filter="url(#glow)"/>
+  
+  <!-- Lightning bolt shape -->
+  <path d="M115,55 L105,72 L112,72 L105,88 L118,70 L110,70 Z"
+    fill="#FFE135"
+    stroke="#2C1200"
+    stroke-width="1.4"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.95"/>
+  
+  <!-- Energy particles/sparks around bolt -->
+  <circle cx="95" cy="60" r="2" fill="#FFE135" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.85"/>
+  <circle cx="125" cy="58" r="1.5" fill="#FFE135" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.8"/>
+  <circle cx="120" cy="85" r="1.8" fill="#FFE135" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.75"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Circuit traces       -->
+  <!-- ====================== -->
+  <path d="M60,95 L90,112" stroke="#8B4513" stroke-width="0.9" stroke-linecap="round" filter="url(#sketch)" opacity="0.5"/>
+  <path d="M58,108 L88,125" stroke="#8B4513" stroke-width="0.9" stroke-linecap="round" filter="url(#sketch)" opacity="0.5"/>
+  <path d="M56,121 L86,138" stroke="#8B4513" stroke-width="0.9" stroke-linecap="round" filter="url(#sketch)" opacity="0.5"/>
+  
+  <!-- Small circuit nodes -->
+  <circle cx="75" cy="105" r="2" fill="#A0522D" opacity="0.6" filter="url(#sketch)"/>
+  <circle cx="72" cy="118" r="2" fill="#A0522D" opacity="0.6" filter="url(#sketch)"/>
+  <circle cx="70" cy="131" r="2" fill="#A0522D" opacity="0.6" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Grid pattern         -->
+  <!-- ====================== -->
+  <path d="M122,110 L158,89" stroke="#8B4513" stroke-width="0.8" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  <path d="M122,122 L158,101" stroke="#8B4513" stroke-width="0.8" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  <path d="M122,134 L158,113" stroke="#8B4513" stroke-width="0.8" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  <path d="M122,146 L158,125" stroke="#8B4513" stroke-width="0.8" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  
+  <path d="M130,105 L130,142" stroke="#8B4513" stroke-width="0.8" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  <path d="M145,97 L145,134" stroke="#8B4513" stroke-width="0.8" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+  <path d="M160,89 L160,126" stroke="#8B4513" stroke-width="0.8" stroke-linecap="round" filter="url(#sketch)" opacity="0.4"/>
+
+  <!-- ====================== -->
+  <!--   METADATA             -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >λ</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#C45E00" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#C45E00"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >LAMBDA</text>
+  </g>
+
+</svg>

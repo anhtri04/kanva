@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — hand-drawn edge feel without chaos -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Gentler wobble for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft LED glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Hatch patterns for Compute (orange) -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#C45E00" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#A84E00" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#C05800" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#FF9A3C" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#C45E00" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#E07010" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   TOP FACE DETAILS     -->
+  <!--   Rocket nose cone     -->
+  <!-- ====================== -->
+  <!-- Rocket nose cone -->
+  <ellipse cx="110" cy="72" rx="14" ry="8" fill="#D2691E" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.9"/>
+  <ellipse cx="110" cy="70" rx="10" ry="5" fill="#FF9A3C" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.85"/>
+  
+  <!-- Thrust flame effect -->
+  <ellipse cx="110" cy="82" rx="8" ry="4" fill="#FFD700" opacity="0.6" filter="url(#glow)"/>
+  <ellipse cx="110" cy="84" rx="5" ry="3" fill="#FF8C00" opacity="0.5" filter="url(#glow)"/>
+  <ellipse cx="110" cy="86" rx="3" ry="2" fill="#FF4500" opacity="0.4" filter="url(#glow)"/>
+  
+  <!-- Small particles -->
+  <circle cx="100" cy="85" r="1.5" fill="#FFD700" opacity="0.7" filter="url(#sketch)"/>
+  <circle cx="120" cy="84" r="1.2" fill="#FFD700" opacity="0.6" filter="url(#sketch)"/>
+  <circle cx="105" cy="88" r="1" fill="#FF8C00" opacity="0.5" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!--   Rocket body          -->
+  <!-- ====================== -->
+  <!-- Main body -->
+  <rect x="75" y="100" width="25" height="40" fill="#A0522D" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.85"/>
+  
+  <!-- Riveted panel lines -->
+  <line x1="87" y1="100" x2="87" y2="140" stroke="#8B4513" stroke-width="0.9" stroke-dasharray="4,3" filter="url(#sketch)" opacity="0.6"/>
+  <line x1="75" y1="110" x2="100" y2="120" stroke="#8B4513" stroke-width="0.9" filter="url(#sketch)" opacity="0.6"/>
+  <line x1="75" y1="125" x2="100" y2="135" stroke="#8B4513" stroke-width="0.9" filter="url(#sketch)" opacity="0.6"/>
+  
+  <!-- AWS orange stripe -->
+  <rect x="75" y="115" width="25" height="8" fill="#FF9A3C" opacity="0.7" filter="url(#sketch)"/>
+  <line x1="75" y1="115" x2="100" y2="123" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.7"/>
+  <line x1="75" y1="123" x2="100" y2="131" stroke="#2C1200" stroke-width="0.8" filter="url(#sketch)" opacity="0.7"/>
+  
+  <!-- Rivets -->
+  <circle cx="78" cy="105" r="1.2" fill="#654321" opacity="0.7" filter="url(#sketch)"/>
+  <circle cx="97" cy="110" r="1.2" fill="#654321" opacity="0.7" filter="url(#sketch)"/>
+  <circle cx="78" cy="130" r="1.2" fill="#654321" opacity="0.7" filter="url(#sketch)"/>
+  <circle cx="97" cy="135" r="1.2" fill="#654321" opacity="0.7" filter="url(#sketch)"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!--   Rocket fin           -->
+  <!-- ====================== -->
+  <!-- Rocket body -->
+  <rect x="100" y="100" width="25" height="40" fill="#8B4513" stroke="#2C1200" stroke-width="1.3" filter="url(#sketch)" opacity="0.85"/>
+  
+  <!-- Panel lines -->
+  <line x1="112" y1="100" x2="112" y2="140" stroke="#654321" stroke-width="0.9" stroke-dasharray="4,3" filter="url(#sketch)" opacity="0.5"/>
+  <line x1="100" y1="108" x2="125" y2="97" stroke="#654321" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+  <line x1="100" y1="123" x2="125" y2="112" stroke="#654321" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+  
+  <!-- Fin at base -->
+  <polygon points="125,135 135,130 135,150 125,145" fill="#A0522D" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.85"/>
+  <line x1="125" y1="140" x2="135" y2="135" stroke="#654321" stroke-width="0.8" filter="url(#sketch)" opacity="0.6"/>
+  
+  <!-- Nozzle detail -->
+  <ellipse cx="112" cy="140" rx="8" ry="3" fill="#654321" stroke="#2C1200" stroke-width="1" filter="url(#sketch)" opacity="0.9"/>
+
+  <!-- ====================== -->
+  <!--   METADATA             -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >FARGATE</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#C45E00" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#C45E00"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >SERVERLESS</text>
+  </g>
+
+</svg>

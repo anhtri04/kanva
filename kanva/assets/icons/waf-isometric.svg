@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+
+    <!-- Subtle wobble — just enough to feel hand-drawn, not chaotic -->
+    <filter id="sketch" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Even subtler for fill shapes -->
+    <filter id="sketchFill" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Soft glow for shield -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft diagonal hatch for face shading (subtle) -->
+    <pattern id="hatchTop" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#922B21" stroke-width="0.35" opacity="0.18"/>
+    </pattern>
+    <pattern id="hatchLeft" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#7B241C" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <pattern id="hatchRight" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#7B241C" stroke-width="0.4" opacity="0.25"/>
+    </pattern>
+
+  </defs>
+
+
+
+  <!-- ====================== -->
+  <!--   TOP FACE             -->
+  <!-- ====================== -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="#E74C3C" filter="url(#sketchFill)" opacity="0.92"/>
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="url(#hatchTop)"/>
+
+  <!-- top face border -->
+  <polygon points="110,34 170,68 110,102 50,68"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.85"
+  />
+
+  <!-- Brick pattern on top face -->
+  <line x1="70" y1="59" x2="90" y2="70" stroke="#7B241C" stroke-width="0.6" filter="url(#sketch)" opacity="0.4"/>
+  <line x1="90" y1="70" x2="130" y2="47" stroke="#7B241C" stroke-width="0.6" filter="url(#sketch)" opacity="0.4"/>
+  <line x1="130" y1="47" x2="150" y2="58" stroke="#7B241C" stroke-width="0.6" filter="url(#sketch)" opacity="0.4"/>
+  <line x1="60" y1="68" x2="80" y2="79" stroke="#7B241C" stroke-width="0.6" filter="url(#sketch)" opacity="0.4"/>
+  <line x1="80" y1="79" x2="120" y2="56" stroke="#7B241C" stroke-width="0.6" filter="url(#sketch)" opacity="0.4"/>
+  <line x1="120" y1="56" x2="160" y2="79" stroke="#7B241C" stroke-width="0.6" filter="url(#sketch)" opacity="0.4"/>
+
+  <!-- ====================== -->
+  <!--   LEFT FACE            -->
+  <!-- ====================== -->
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="#922B21" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="url(#hatchLeft)"/>
+  <polygon points="50,68 110,102 110,172 50,138"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE           -->
+  <!-- ====================== -->
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="#A93226" filter="url(#sketchFill)" opacity="0.9"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="url(#hatchRight)"/>
+  <polygon points="110,102 170,68 170,138 110,172"
+    fill="none"
+    stroke="#2C1200"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    filter="url(#sketch)"
+    opacity="0.82"
+  />
+
+  <!-- ====================== -->
+  <!--   LEFT FACE DETAILS    -->
+  <!-- ====================== -->
+
+  <!-- Brick rows with offset pattern -->
+  <!-- Row 1 -->
+  <path d="M52,75 L75,88" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M62,82 L85,95" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M72,89 L95,102" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M82,96 L105,109" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- Row 2 -->
+  <path d="M52,90 L75,103" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M62,97 L85,110" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M72,104 L95,117" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M82,111 L105,124" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- Row 3 -->
+  <path d="M52,105 L75,118" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M62,112 L85,125" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M72,119 L95,132" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M82,126 L105,139" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- Row 4 -->
+  <path d="M52,120 L75,133" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M62,127 L85,140" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M72,134 L95,147" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- Shield emblem embossed on wall -->
+  <path d="M65,100 Q65,125 80,140 Q95,125 95,100 Q80,105 65,100"
+    fill="#CB4335" stroke="#2C1200" stroke-width="1.6"
+    filter="url(#sketch)" opacity="0.9"/>
+  <path d="M70,105 Q70,120 80,130 Q90,120 90,105 Q80,108 70,105"
+    fill="#7B241C" stroke="#2C1200" stroke-width="1.2"
+    filter="url(#sketch)" opacity="0.85"/>
+
+  <!-- ====================== -->
+  <!--   RIGHT FACE DETAILS   -->
+  <!-- ====================== -->
+
+  <!-- Brick pattern on right face -->
+  <path d="M118,107 L155,85" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M118,115 L155,93" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M118,123 L155,101" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M118,131 L155,109" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M118,139 L155,117" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+  <path d="M118,147 L155,125" stroke="#2C1200" stroke-width="1.1" filter="url(#sketch)" opacity="0.6"/>
+
+  <!-- Vertical brick lines -->
+  <path d="M128,102 L128,142" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+  <path d="M138,96 L138,136" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+  <path d="M148,90 L148,130" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+  <path d="M158,84 L158,124" stroke="#2C1200" stroke-width="0.9" filter="url(#sketch)" opacity="0.5"/>
+
+  <!-- ====================== -->
+  <!--   METADATA — top left  -->
+  <!--   parallel to iso edge -->
+  <!-- ====================== -->
+  <g transform="rotate(-30, 72, 48)">
+    <text x="22" y="34"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      fill="#2C1200"
+      letter-spacing="3"
+      filter="url(#sketch)"
+    >WAF</text>
+    <line x1="22" y1="37" x2="64" y2="37"
+      stroke="#922B21" stroke-width="1" opacity="0.55"
+      stroke-linecap="round" filter="url(#sketch)"/>
+    <text x="22" y="47"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      fill="#922B21"
+      letter-spacing="1.5"
+      opacity="0.85"
+      filter="url(#sketch)"
+    >FIREWALL</text>
+  </g>
+
+</svg>
